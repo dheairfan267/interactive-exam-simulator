@@ -1,0 +1,4022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL ITP® Practice Test Simulator</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #93c5fd;
+      --slate-dark: #1e293b;
+      --slate-nav: #0f172a;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== TOP BRAND / HEADER ===== */
+    .brand-bar {
+      background: var(--slate-nav);
+      color: #ffffff;
+      padding: 14px 24px;
+      border-bottom: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* ===== DASHBOARD / START SCREEN ===== */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.7rem;
+      color: var(--slate-nav);
+      margin-bottom: 6px;
+    }
+
+    .hero-card p.lead {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+
+    .resume-banner {
+      margin-top: 18px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .resume-banner-text strong {
+      color: var(--primary-hover);
+      font-size: 0.95rem;
+    }
+
+    .resume-banner-text span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .mode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mode-card.featured {
+      border: 2px solid var(--primary);
+      background: #f8fbff;
+    }
+
+    .mode-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--slate-dark);
+      margin-bottom: 10px;
+    }
+
+    .mode-card.featured .mode-tag {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mode-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--slate-nav);
+    }
+
+    .mode-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .mode-meta {
+      font-size: 0.8rem;
+      color: var(--slate-dark);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--slate-dark);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: var(--slate-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-top: 20px;
+    }
+
+    .info-panel h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--slate-nav);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .info-item strong {
+      color: var(--slate-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ===== EXAM INTERFACE ===== */
+    .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--slate-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-section-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-section-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .exam-section-progress {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .exam-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .timer-box.urgent {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .exam-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px;
+      align-items: start;
+    }
+
+    .exam-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* Split view for Reading */
+    .reading-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+      min-height: 62vh;
+    }
+
+    .passage-pane {
+      padding: 22px;
+      border-right: 1px solid var(--border);
+      background: var(--surface-alt);
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .passage-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate-nav);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .passage-text-numbered {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-width: 580px;
+    }
+
+    .passage-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .passage-line-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      line-height: 1.72;
+      font-size: 0.94rem;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    .passage-line-row.para-gap {
+      margin-top: 12px;
+    }
+
+    .line-gutter {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: #64748b;
+      user-select: none;
+      padding-right: 4px;
+    }
+
+    .line-content {
+      text-align: left;
+    }
+
+    .passage-text p {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      margin-bottom: 12px;
+      color: #1e293b;
+      text-align: justify;
+    }
+    .timer-box.urgent {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .timer-box.warning-5m {
+      background: #78350f;
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+
+    .timer-box.warning-1m {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fecaca;
+      animation: timerPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+    }
+
+    .btn-mute-bell {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .btn-mute-bell:hover {
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .btn-mute-bell.muted {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    /* Non-intrusive Timer Warning Toast */
+    .timer-toast {
+      position: fixed;
+      top: 68px;
+      right: 18px;
+      z-index: 90;
+      max-width: 360px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid transparent;
+    }
+
+    .timer-toast.amber {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .timer-toast.red {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #ef4444;
+      animation: timerPulse 1s ease-in-out infinite;
+    }
+
+    .timer-toast-close {
+      font-size: 1rem;
+      font-weight: 700;
+      color: inherit;
+      opacity: 0.7;
+      padding: 0 4px;
+    }
+
+    .timer-toast-close:hover {
+      opacity: 1;
+    }
+
+    .question-pane {
+      padding: 24px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .q-number-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .q-category-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .audio-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .strict-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .strict-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--primary-hover);
+      cursor: pointer;
+    }
+
+    .strict-countdown {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .transcript-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    .q-stem {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: var(--slate-nav);
+      margin-bottom: 18px;
+      line-height: 1.68;
+    }
+
+    /* Error Identification clickable underlined segments */
+    .error-part {
+      display: inline;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 600;
+      color: var(--slate-nav);
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background-color 0.12s ease;
+    }
+
+    .error-part:hover {
+      background: var(--primary-light);
+    }
+
+    .error-part.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-color: var(--slate-nav);
+    }
+
+    .error-part sup {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 2px;
+    }
+
+    .error-part.selected sup {
+      color: #dbeafe;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-dark);
+      background: var(--surface-alt);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-alt);
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Navigator Sidebar */
+    .nav-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 76px;
+    }
+
+    .nav-sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--slate-nav);
+    }
+
+    .nav-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-num {
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-num:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-num.answered {
+      background: var(--slate-dark);
+      border-color: var(--slate-dark);
+      color: #ffffff;
+    }
+
+    .nav-num.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px #93c5fd;
+    }
+
+    .mobile-nav-toggle {
+      display: none;
+    }
+
+    /* ===== RESULTS & REVIEW ===== */
+    .score-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-total-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bfdbfe;
+      font-weight: 700;
+    }
+
+    .score-total-val {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .score-cefr {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .section-scores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .sec-score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .sec-score-card h4 {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sec-score-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--slate-nav);
+    }
+
+    .sec-score-raw {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .breakdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .breakdown-card h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--slate-nav);
+    }
+
+    .cat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .cat-name {
+      width: 190px;
+      min-width: 140px;
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    .cat-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+    }
+
+    .cat-stat {
+      width: 72px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .review-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate-dark);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.correct {
+      border-left-color: var(--success);
+    }
+
+    .review-item.incorrect {
+      border-left-color: var(--danger);
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .badge-err {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .review-explain {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .review-explain strong {
+      color: var(--primary-hover);
+    }
+
+    /* ===== CUSTOM MODAL (NO alert/confirm) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .modal-card h3 {
+      font-size: 1.12rem;
+      color: var(--slate-nav);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ===== PRINT / PDF STYLES ===== */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .brand-bar,
+      .review-filters,
+      .btn,
+      #viewDashboard,
+      #viewExam,
+      #customModal {
+        display: none !important;
+      }
+      #viewResults {
+        display: block !important;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .score-hero {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .score-total-label {
+        color: #475569 !important;
+      }
+      .score-cefr {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      .breakdown-card,
+      .sec-score-card,
+      .review-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+
+    /* ===== TTS CONTROLS & SCORE TABLE ===== */
+    .tts-settings-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .tts-select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      max-width: 240px;
+    }
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 6px;
+    }
+    .score-table th,
+    .score-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+    }
+    .score-table th {
+      background: var(--surface-alt);
+      color: var(--slate-dark);
+      font-weight: 700;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .reading-split {
+        grid-template-columns: 1fr;
+      }
+
+      .passage-pane {
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 40vh;
+      }
+
+      .mobile-nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-sidebar {
+        position: static;
+        display: none;
+      }
+
+      .nav-sidebar.open {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Bar -->
+  <header class="brand-bar">
+    <div>
+      <div class="brand-title">
+        <span>TOEFL ITP® Practice Test Simulator</span>
+        <span class="brand-badge">ETS Level 1</span>
+      </div>
+      <div class="brand-sub">Standar ETS Level 1 • Simulasi Full / Per-Section • Offline Ready</div>
+    </div>
+    <button id="btnHomeTop" class="btn btn-outline btn-sm hidden" style="color:#fff;border-color:#475569;background:transparent;">
+      Ke Beranda
+    </button>
+  </header>
+
+  <!-- ==================== VIEW 1: DASHBOARD / START SCREEN ==================== -->
+  <main id="viewDashboard" class="container">
+    <section class="hero-card">
+      <h1>Simulasi Tes TOEFL ITP® Realistis</h1>
+      <p class="lead">
+        Dirancang menyerupai antarmuka ujian terstandar (CAT) dengan tingkat kesulitan ETS Level 1.
+        Dilengkapi pemutar audio Text-to-Speech untuk Listening, 40 soal penuh Structure & Written Expression,
+        serta 2 wacana akademik penuh untuk Reading Comprehension beserta konversi skor resmi <strong>310–677</strong>.
+      </p>
+
+      <div id="resumeBanner" class="resume-banner hidden">
+        <div class="resume-banner-text">
+          <strong>Sesi tersimpan ditemukan!</strong>
+          <span id="resumeBannerDetail">Anda memiliki progres tes yang belum selesai.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnResumeSession" class="btn btn-primary btn-sm">Lanjutkan Tes</button>
+          <button id="btnDiscardSession" class="btn btn-outline btn-sm">Hapus Sesi</button>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card featured">
+          <div>
+            <span class="mode-tag">Rekomendasi</span>
+            <h3>Full Test Simulation</h3>
+            <div class="mode-meta">
+              140 Soal • 115 Menit<br />
+              Skor Konversi: <strong>310–677</strong>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" data-start-mode="full">Mulai Full Test</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag">Section 1</span>
+            <h3>Listening Comprehension</h3>
+            <div class="mode-meta">
+              50 Soal • 35 Menit<br />
+              Skor Bagian: <strong>31–68</strong>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-block" data-start-mode="listening">Latihan Listening</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag">Section 2</span>
+            <h3>Structure & Written Expression</h3>
+            <div class="mode-meta">
+              40 Soal • 25 Menit<br />
+              Skor Bagian: <strong>31–68</strong>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-block" data-start-mode="structure">Latihan Structure</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <span class="mode-tag">Section 3</span>
+            <h3>Reading Comprehension</h3>
+            <div class="mode-meta">
+              50 Soal • 55 Menit<br />
+              Skor Bagian: <strong>31–67</strong>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-block" data-start-mode="reading">Latihan Reading</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <h2>Petunjuk & Sistem Penilaian TOEFL ITP®</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>1. Auto-Save & Navigasi</strong>
+          Setiap jawaban otomatis tersimpan di <em>localStorage</em>. Gunakan klik mouse atau tombol keyboard <strong>A/B/C/D</strong> dan panah <strong>← / →</strong>.
+        </div>
+        <div class="info-item">
+          <strong>2. Listening Audio (TTS)</strong>
+          Tekan tombol <em>Putar Audio</em> untuk mendengarkan percakapan/kuliah dalam Bahasa Inggris melalui Web Speech API browser. Transkrip disembunyikan secara default.
+        </div>
+        <div class="info-item">
+          <strong>3. Tidak Ada Pengurangan Nilai</strong>
+          Jawaban salah tidak mendapat penalti (0). Pastikan seluruh soal terjawab sebelum waktu habis.
+        </div>
+        <div class="info-item">
+          <strong>4. Skala Skor Resmi 310–677</strong>
+          Rumus konversi standar: <code>((S1 + S2 + S3) × 10) / 3</code>. Hasil dilengkapi analisis akurasi per subtopik & pembahasan Bahasa Indonesia.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: EXAM INTERFACE ==================== -->
+  <section id="viewExam" class="hidden" style="flex:1;display:flex;flex-direction:column;">
+    <div class="exam-topbar">
+      <div class="exam-section-info">
+        <span id="examSectionName" class="exam-section-name">Section 2: Structure and Written Expression</span>
+        <span id="examProgressText" class="exam-section-progress">Terjawab: 0 / 40 • Sisa: 40</span>
+      </div>
+      <div class="exam-controls">
+        <button id="btnMobileNav" class="btn btn-outline btn-sm mobile-nav-toggle" style="color:#fff;border-color:#475569;background:transparent;">
+          Daftar Soal
+        </button>
+        <button id="btnToggleMute" class="btn-mute-bell" title="Aktifkan/Bisukan peringatan waktu">🔔</button>
+        <div id="examTimer" class="timer-box">25:00</div>
+        <button id="btnSubmitSection" class="btn btn-primary btn-sm">Selesai & Kumpulkan</button>
+      </div>
+    </div>
+
+    <!-- Timer Warning Toast -->
+    <div id="timerToast" class="timer-toast hidden" role="alert" aria-live="assertive">
+      <span id="timerToastText"></span>
+      <button id="timerToastClose" class="timer-toast-close" aria-label="Tutup peringatan">×</button>
+    </div>
+
+    <div class="exam-layout">
+      <div class="exam-main">
+        <div id="questionContainer"></div>
+        <div class="q-footer">
+          <div style="display:flex;gap:8px;">
+            <button id="btnPrevQ" class="btn btn-outline btn-sm">← Sebelumnya</button>
+            <button id="btnNextQ" class="btn btn-primary btn-sm">Selanjutnya →</button>
+          </div>
+          <span class="shortcut-hint">Shortcut: <strong>A–D</strong> pilih jawaban • <strong>← / →</strong> navigasi</span>
+        </div>
+      </div>
+
+      <aside id="navSidebar" class="nav-sidebar">
+        <div class="nav-sidebar-header">
+          <span>Navigasi Nomor Soal</span>
+          <span id="navCounterBadge" style="font-size:0.78rem;color:var(--primary);">0/0</span>
+        </div>
+        <div class="nav-legend">
+          <span><span class="legend-dot" style="background:var(--primary);"></span>Aktif</span>
+          <span><span class="legend-dot" style="background:var(--slate-dark);"></span>Terjawab</span>
+          <span><span class="legend-dot" style="background:#fff;border:1px solid var(--border);"></span>Kosong</span>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: RESULTS & REVIEW ==================== -->
+  <main id="viewResults" class="container hidden">
+    <section class="score-hero">
+      <div>
+        <div class="score-total-label">Estimasi Skor TOEFL ITP® Keseluruhan</div>
+        <div id="resTotalScore" class="score-total-val">---</div>
+        <div id="resCefrBadge" class="score-cefr">CEFR B2 — Independent User</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btnExportTxt" class="btn btn-outline" style="background:#fff;color:var(--slate-nav);">Unduh Laporan (.txt)</button>
+        <button id="btnPrintPdf" class="btn btn-outline" style="background:#fff;color:var(--slate-nav);">Cetak / Simpan PDF</button>
+        <button id="btnRetakeTest" class="btn btn-outline" style="background:#fff;color:var(--slate-nav);">Reset / Retake Test</button>
+      </div>
+    </section>
+
+    <div id="resSectionCards" class="section-scores-grid"></div>
+
+    <div class="breakdown-card">
+      <h3>Tabel Rincian Skor (Raw ke Scaled)</h3>
+      <div style="overflow-x:auto;">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Bagian (Section)</th>
+              <th>Skor Mentah (Raw)</th>
+              <th>Akurasi</th>
+              <th>Skor Konversi (Scaled)</th>
+              <th>Rentang Resmi</th>
+            </tr>
+          </thead>
+          <tbody id="resScoreTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="breakdown-card">
+      <h3>Analisis Akurasi per Subtopik / Kategori</h3>
+      <div id="resCategoryBreakdown"></div>
+    </div>
+
+    <div class="breakdown-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h3 style="margin:0;">Mode Pembahasan Lengkap (Review Mode)</h3>
+        <div class="review-filters">
+          <button class="filter-pill active" data-filter="all">Semua Soal</button>
+          <button class="filter-pill" data-filter="incorrect">Salah Saja</button>
+          <button class="filter-pill" data-filter="correct">Benar Saja</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="customModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle">Konfirmasi</h3>
+      <p id="modalMessage">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-outline btn-sm">Batal</button>
+        <button id="modalConfirm" class="btn btn-primary btn-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // QUESTION BANK — ETS LEVEL 1 STANDARD
+    // =========================================================================
+
+    const PASSAGES = {
+      p1: {
+        title: "Passage 1: Plate Tectonics and Deep-Sea Hydrothermal Vents",
+        paragraphs: [
+          `Until the late 1970s, marine biologists operated under the assumption that all life on Earth ultimately depended on sunlight. According to this paradigm, photosynthetic organisms at the ocean's surface formed the indispensable base of the marine food web, and creatures dwelling in the pitch-black abyssal plains survived solely on the sparse organic debris—commonly dubbed "marine snow"—that drifted downward from sunlit waters.`,
+          `This orthodoxy was dramatically overturned in 1977, when researchers aboard the submersible Alvin descended nearly 2,500 meters along the Galápagos Rift. Rather than encountering a barren, frigid seafloor, they discovered thriving oases of giant tube worms, pale crabs, and oversized clams clustered around fissures emitting superheated, mineral-rich water. These fractures, known as hydrothermal vents, occur predominantly along mid-ocean ridges where tectonic plates diverge and magma wells up from Earth's mantle.`,
+          `Cold seawater percolating through cracks in the basaltic crust is heated to temperatures exceeding 350 degrees Celsius before being expelled back into the ocean. Remarkably, the immense hydrostatic pressure at these depths prevents the superheated fluid from boiling. As the water surges upward, it dissolves metals and hydrogen sulfide from the surrounding rock. When this scalding plume collides with near-freezing abyssal water, the dissolved minerals precipitate instantly, constructing towering chimney-like structures called "black smokers."`,
+          `The biological engine powering these ecosystems is chemosynthesis rather than photosynthesis. Specialized bacteria oxidize hydrogen sulfide to generate organic compounds, which in turn nourish the vent fauna. Many animals, including the iconic Riftia tube worm, lack mouths and digestive tracts altogether; instead, they harbor symbiotic colonies of chemosynthetic bacteria inside specialized organs. The discovery of vent communities has profound implications beyond oceanography, prompting astrobiologists to speculate that analogous life forms might exist beneath the icy crusts of moons such as Europa and Enceladus.`
+        ]
+      },
+      p2: {
+        title: "Passage 2: The Erie Canal and the Transformation of Antebellum America",
+        paragraphs: [
+          `Prior to the opening of the Erie Canal in 1825, transporting bulk freight between the fertile agricultural frontier of the Great Lakes region and the bustling Atlantic ports of the United States was prohibitively expensive and slow. Overland haulage along rough dirt turnpikes required weeks of grueling labor by wagoners, and shipping costs often eclipsed the market value of the grain itself. Consequently, farmers west of the Appalachian Mountains faced severe economic isolation.`,
+          `Spearheaded by New York Governor DeWitt Clinton—whose critics derisively labeled the ambitious project "Clinton's Folly"—the canal spanned 363 miles from Albany on the Hudson River to Buffalo on Lake Erie. Engineered largely by self-taught surveyors who relied on ingenuity rather than formal European training, the waterway overcame a daunting elevation change of nearly 570 feet through a series of 83 stone locks. When completed ahead of schedule and under its projected eight-year timeline, the canal reduced freight charges from $100 per ton to roughly $10 per ton while cutting transit time by more than two-thirds.`,
+          `The economic reverberations were immediate and far-reaching. New York City surged past Philadelphia and Boston to become the nation's premier commercial entrepôt and financial capital. Along the canal corridor itself, once-sleepy hamlets such as Rochester, Syracuse, and Utica ballooned into prosperous industrial hubs. Simultaneously, inexpensive Midwestern wheat poured eastward, depressing prices for New England grain farmers and accelerating their transition toward dairy production and factory wage labor.`,
+          `Beyond commerce, the Erie Canal catalyzed significant social and demographic shifts. Thousands of immigrants and native-born settlers streamed westward aboard passenger packet boats, hastening the settlement of Ohio, Indiana, and Illinois. Furthermore, the rapid movement of people and ideas along the waterway helped foster reform movements—including abolitionism and early women's rights advocacy—in what historians later termed the "Burned-Over District" of western New York. Although railroads eventually eclipsed canals by the mid-nineteenth century, the Erie Canal had already forged an enduring economic bond between the Northeast and the Midwest.`
+        ]
+      },
+      p3: {
+        title: "Passage 3: The Harlem Renaissance",
+        paragraphs: [
+          `Spanning roughly from the end of World War I to the mid-1930s, the Harlem Renaissance represented an unprecedented flowering of African American literature, music, visual art, and intellectual inquiry. Centered in the Manhattan neighborhood of Harlem, the movement emerged out of the Great Migration, during which hundreds of thousands of Black southerners relocated to northern industrial cities in search of economic opportunity and refuge from legally sanctioned segregation.`,
+          `Literary figures such as Langston Hughes, Zora Neale Hurston, and Claude McKay deliberately broke with older genteel traditions, drawing instead upon vernacular speech, blues rhythms, and rural folklore to craft a distinctly modern Black aesthetic. At the same time, Harlem's clubs and ballrooms propelled jazz into the national consciousness through the innovations of Duke Ellington and Bessie Smith. While some conservative critics worried that portraying working-class life might reinforce racial stereotypes, younger writers insisted that artistic authenticity required representing the full spectrum of African American experience.`,
+          `Although the movement was overwhelmingly championed by Black intellectuals—most notably Alain Locke, whose 1925 anthology The New Negro functioned as its informal manifesto—it also depended heavily on white patrons and publishing houses for financial backing. This reliance created enduring tensions, as patrons occasionally pressured artists to conform to exoticized expectations rather than pursue radical political themes. Nonetheless, the patronage network enabled many works to reach broader mainstream audiences.`,
+          `The Great Depression abruptly curtailed the economic boom that had sustained Harlem's salons and nightclubs, forcing many artists to disperse or seek support from federal relief programs. Even so, the Renaissance permanently reshaped American culture. It established an enduring institutional legacy of Black publishing, scholarship, and performing arts that later informed both the Civil Rights Movement and late twentieth-century literature.`
+        ]
+      },
+      p4: {
+        title: "Passage 4: Bioluminescence in Deep-Sea Organisms",
+        paragraphs: [
+          `Below roughly 200 meters in the ocean, sunlight dwindles rapidly until total darkness prevails beyond 1,000 meters. In this aphotic zone, bioluminescence—the biochemical emission of light by living organisms—is not an evolutionary curiosity but the dominant mode of visual communication. Surveys suggest that over three-quarters of midwater marine animals possess the capacity to generate light, making bioluminescence far more common in the deep sea than on land.`,
+          `The chemical mechanism typically involves the oxidation of a light-emitting molecule called luciferin catalyzed by an enzyme known as luciferase. Because almost all of the reaction's energy is converted directly into photons rather than dissipated as heat, bioluminescence is remarkably efficient, often referred to as "cold light." Most deep-sea species emit blue-green wavelengths between 470 and 490 nanometers, as these hues travel farthest through seawater before being absorbed.`,
+          `Evolutionary biologists have documented a striking array of adaptive functions for this trait. Predators such as the anglerfish dangle luminous lures near their jaws to entice unsuspecting prey, whereas some shrimp release clouds of glowing fluid to startle and blind pursuing attackers. Equally ingenious is counterillumination, a form of camouflage in which fish and squid match the faint downwelling light from above using ventral photophores, thereby erasing their silhouette from predators looking upward.`,
+          `Notably, bioluminescence appears to have evolved independently at least forty times across disparate marine lineages, illustrating a powerful case of convergent evolution. While some organisms synthesize luciferin internally, others acquire it through their diet or cultivate symbiotic bioluminescent bacteria within specialized pouches. Despite decades of submersible exploration, scientists continue to uncover novel luminous behaviors that challenge conventional assumptions about sensory ecology in extreme environments.`
+        ]
+      },
+      p5: {
+        title: "Passage 5: The Evolution of Printing in Europe",
+        paragraphs: [
+          `When Johannes Gutenberg introduced movable metal type to Mainz around 1450, he did not invent printing from scratch. Woodblock printing and ceramic movable type had already been practiced in East Asia for centuries. Gutenberg's decisive breakthrough lay in combining several existing technologies—a durable lead-tin-antimony alloy, oil-based ink that adhered cleanly to metal, and a modified wooden screw press adapted from winemaking—into a standardized, scalable manufacturing system.`,
+          `The consequences unfolded with remarkable speed. Within fifty years, printing presses operated in more than 250 European cities, turning out millions of books known as incunabula. Prior to the press, manuscripts painstakingly copied by monastic scribes were scarce, prohibitively expensive, and frequently marred by transcription errors. Printed editions, by contrast, dramatically lowered unit costs and ensured that identical texts could be circulated simultaneously to scholars across distant universities.`,
+          `This unprecedented standardization accelerated both the Renaissance and the Scientific Revolution. Astronomers, anatomists, and cartographers could now compare uniform diagrams and data tables, verify observations, and issue corrected editions without losing earlier findings to faulty copying. Simultaneously, printing bolstered vernacular languages over Latin, as printers sought wider commercial markets among literate merchants and artisans who could not read classical scholarly prose.`,
+          `Yet the printing press did not uniformly promote intellectual harmony. Because pamphlets could be produced cheaply and rapidly, printing also fueled bitter religious controversies—most notably the Protestant Reformation—and compelled secular and ecclesiastical authorities to institute censorship regimes. Nevertheless, once the infrastructure of mass print took root, no single institution could reliably suppress the circulation of dissenting ideas across political borders.`
+        ]
+      }
+    };
+
+    const LISTENING_QUESTIONS = [
+      // ==================== PART A: SHORT CONVERSATIONS (L1–L30) ====================
+      {
+        id: "L1", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Woman: Did you hear that Professor Miller postponed the midterm exam until next Friday?\nMan: Really? That takes a huge weight off my shoulders!\nNarrator: What does the man mean?",
+        question: "What does the man mean?",
+        options: [
+          "He is relieved by the news.",
+          "He had been carrying heavy books to his shoulders.",
+          "He has to wait until next Friday to drop the course.",
+          "He is worried that the exam will now be much harder."
+        ],
+        answer: 0,
+        explanation: "Benar: 'takes a huge weight off my shoulders' adalah idiom yang berarti merasa lega. Pengecoh B adalah jebakan literal ('weight/shoulders'), sedangkan C adalah jebakan bunyi mirip ('weight' vs 'wait')."
+      },
+      {
+        id: "L2", section: "listening", part: "Part A: Short Conversation", category: "Double Negative",
+        script: "Man: Have you finished reviewing the quarterly budget proposal?\nWoman: Not quite. I haven't found a single error yet, though I still have two pages left.\nNarrator: What does the woman imply about the proposal?",
+        question: "What does the woman imply about the proposal?",
+        options: [
+          "It appears accurate so far, though her review is incomplete.",
+          "She has found a single major error on the last two pages.",
+          "She refuses to finish reviewing the remaining budget pages.",
+          "She already approved the proposal because it has no errors."
+        ],
+        answer: 0,
+        explanation: "Benar: 'haven't found a single error yet' menyiratkan dokumen akurat sejauh ini, tetapi 'two pages left' menandakan belum selesai. Pengecoh D adalah jebakan overstatement ('already approved')."
+      },
+      {
+        id: "L3", section: "listening", part: "Part A: Short Conversation", category: "Suggestion & Advice",
+        script: "Woman: My laptop keeps shutting down whenever I open the statistical software.\nMan: If I were you, I'd back up your thesis files right away and take it to the campus IT desk.\nNarrator: What does the man suggest the woman do?",
+        question: "What does the man suggest the woman do?",
+        options: [
+          "Save copies of her data and seek technical assistance.",
+          "Pack up her desk and move to the IT building.",
+          "Uninstall the statistical software before writing her thesis.",
+          "Ask the professor to extend her thesis deadline right away."
+        ],
+        answer: 0,
+        explanation: "Benar: 'If I were you, I'd...' adalah saran untuk menyalin data ('back up') dan mencari bantuan teknis ('campus IT desk'). Pengecoh B adalah jebakan bunyi mirip ('back up' vs 'pack up')."
+      },
+      {
+        id: "L4", section: "listening", part: "Part A: Short Conversation", category: "Passive & Causative",
+        script: "Man: Did you manage to repair the broken lab microscope yourself?\nWoman: Oh no, I had the department technician calibrate and fix it yesterday.\nNarrator: What did the woman do?",
+        question: "What did the woman do?",
+        options: [
+          "She arranged for someone else to repair the microscope.",
+          "She helped the technician celebrate after fixing the lab equipment.",
+          "She calibrated the microscope herself before giving it to the technician.",
+          "She borrowed a working microscope from the department yesterday."
+        ],
+        answer: 0,
+        explanation: "Benar: Kalimat kausatif aktif 'had the technician calibrate and fix it' berarti wanita itu meminta teknisi memperbaikinya. Pengecoh B adalah jebakan bunyi mirip ('calibrate' vs 'celebrate')."
+      },
+      {
+        id: "L5", section: "listening", part: "Part A: Short Conversation", category: "Conditional & Wish",
+        script: "Woman: I wish we had reserved seats for the symphony concert earlier.\nMan: Me too. Who would have guessed it would sell out two weeks in advance?\nNarrator: What can be inferred from the conversation?",
+        question: "What can be inferred from the conversation?",
+        options: [
+          "They were unable to get tickets because they waited too long.",
+          "They reserved tickets two weeks ahead of the concert.",
+          "The concert was postponed because of poor ticket sales.",
+          "They prefer sitting in the back row of the symphony hall."
+        ],
+        answer: 0,
+        explanation: "Benar: 'I wish we had reserved...' menandakan penyesalan masa lalu karena gagal mendapatkan tiket yang sudah habis ('sell out'). Pengecoh B membalik fakta dari kata 'two weeks in advance'."
+      },
+      {
+        id: "L6", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Man: Are you going to accept the internship offer in Chicago?\nWoman: I'm still on the fence. The salary is great, but moving away from family isn't easy.\nNarrator: What does the woman mean?",
+        question: "What does the woman mean?",
+        options: [
+          "She is undecided about accepting the position.",
+          "She spent the whole day repairing her family's fence.",
+          "She is worried that the salary won't cover her defense costs.",
+          "She has already turned down the internship to stay with her family."
+        ],
+        answer: 0,
+        explanation: "Benar: Idiom 'on the fence' berarti masih bimbang. Pengecoh B adalah jebakan literal ('fence'), dan C adalah jebakan bunyi mirip ('fence' vs 'defense')."
+      },
+      {
+        id: "L7", section: "listening", part: "Part A: Short Conversation", category: "Agreement & Disagreement",
+        script: "Woman: I found the lecture on monetary policy extremely confusing.\nMan: You can say that again! I had to re-read my notes three times just to follow the graphs.\nNarrator: What does the man mean?",
+        question: "What does the man mean?",
+        options: [
+          "He strongly agrees that the lecture was confusing.",
+          "He wants the woman to repeat her opinion louder.",
+          "He understood the lecture after reading his notes once.",
+          "He thinks the monetary policy graphs were easy to follow."
+        ],
+        answer: 0,
+        explanation: "Benar: 'You can say that again!' adalah idiom persetujuan penuh (strong agreement). Pengecoh B adalah jebakan makna literal dari kata 'say that again'."
+      },
+      {
+        id: "L8", section: "listening", part: "Part A: Short Conversation", category: "Negative Expression",
+        script: "Man: Was the chemistry final exam difficult?\nWoman: It was hardly a piece of cake, though everyone who studied the lab manual passed.\nNarrator: What does the woman say about the exam?",
+        question: "What does the woman say about the exam?",
+        options: [
+          "It was quite challenging.",
+          "It was surprisingly easy for everyone.",
+          "No one who studied the lab manual managed to pass.",
+          "The professor served cake during the final exam."
+        ],
+        answer: 0,
+        explanation: "Benar: 'Hardly' bermakna negatif (hampir tidak), sehingga 'hardly a piece of cake' berarti cukup sulit. Pengecoh D adalah jebakan literal ('cake')."
+      },
+      {
+        id: "L9", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Woman: Did Mark finally finish painting his apartment?\nMan: He's been burning the midnight oil all week to get it done before his parents arrive.\nNarrator: What does the man say about Mark?",
+        question: "What does the man say about Mark?",
+        options: [
+          "He has been working very late at night.",
+          "He accidentally spilled lamp oil on the new paint.",
+          "He postponed his parents' visit until midnight.",
+          "He finished painting the apartment early in the week."
+        ],
+        answer: 0,
+        explanation: "Benar: Idiom 'burning the midnight oil' berarti bekerja/belajar hingga larut malam. Pengecoh B adalah jebakan literal ('oil')."
+      },
+      {
+        id: "L10", section: "listening", part: "Part A: Short Conversation", category: "Conditional & Wish",
+        script: "Man: If I had known the seminar room was changed, I wouldn't have walked all the way to the north building.\nWoman: I tried texting you twenty minutes ago, but it went straight to voicemail.\nNarrator: What happened to the man?",
+        question: "What happened to the man?",
+        options: [
+          "He went to the wrong building because he missed the message.",
+          "He arrived twenty minutes early at the new seminar room.",
+          "He purposely turned off his phone during the seminar.",
+          "He ignored the woman's text and walked to the south building."
+        ],
+        answer: 0,
+        explanation: "Benar: Conditional Type 3 'If I had known... I wouldn't have walked' menyiratkan pria itu tidak tahu dan telanjur pergi ke gedung yang salah."
+      },
+      {
+        id: "L11", section: "listening", part: "Part A: Short Conversation", category: "Double Negative",
+        script: "Woman: Are you confident about your presentation tomorrow?\nMan: I can't say I'm not nervous, but I've rehearsed it enough to handle any questions.\nNarrator: What does the man imply?",
+        question: "What does the man imply?",
+        options: [
+          "He feels somewhat nervous, though he is well prepared.",
+          "He is completely calm and not nervous at all.",
+          "He has not had enough time to rehearse his presentation.",
+          "He is afraid he won't be able to answer any questions."
+        ],
+        answer: 0,
+        explanation: "Benar: Double negative 'can't say I'm not nervous' bermakna positif (dia memang merasa gugup), tetapi ia sudah berlatih cukup baik."
+      },
+      {
+        id: "L12", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Man: Have you seen the draft of Sarah's grant proposal?\nWoman: Yes, she really hit the nail on the head with her analysis of urban heat islands.\nNarrator: What does the woman mean?",
+        question: "What does the woman mean?",
+        options: [
+          "Sarah's analysis was completely accurate and on target.",
+          "Sarah accidentally injured herself while building a model.",
+          "Sarah missed the main point of the urban heat island study.",
+          "Sarah needs to hammer out more details before submitting."
+        ],
+        answer: 0,
+        explanation: "Benar: Idiom 'hit the nail on the head' berarti tepat sasaran. Pengecoh B adalah jebakan literal ('nail/head')."
+      },
+      {
+        id: "L13", section: "listening", part: "Part A: Short Conversation", category: "Wrong-Speaker / Assumption",
+        script: "Woman: I thought you were driving to the conference in Boston this weekend.\nMan: So did I, until my car failed its emissions test yesterday morning.\nNarrator: What does the man imply?",
+        question: "What does the man imply?",
+        options: [
+          "He can no longer drive his car to the conference as planned.",
+          "He passed the emissions test and left for Boston early.",
+          "The woman offered to drive him to the conference.",
+          "He decided to skip the conference to buy a new car."
+        ],
+        answer: 0,
+        explanation: "Benar: 'So did I, until...' menunjukkan rencana awalnya berubah karena mobilnya tidak lolos uji emisi. Pengecoh B membalik makna 'failed'."
+      },
+      {
+        id: "L14", section: "listening", part: "Part A: Short Conversation", category: "Suggestion & Advice",
+        script: "Man: The library is way too noisy tonight for me to concentrate on this journal article.\nWoman: Why don't you reserve one of the soundproof study rooms on the fourth floor?\nNarrator: What does the woman suggest?",
+        question: "What does the woman suggest?",
+        options: [
+          "Using a quieter study space upstairs.",
+          "Leaving the library to read the article at home.",
+          "Asking the librarians to close the fourth floor.",
+          "Waiting until morning when the library is empty."
+        ],
+        answer: 0,
+        explanation: "Benar: 'Why don't you...' digunakan untuk memberi saran agar pria itu memesan ruang belajar kedap suara di lantai empat."
+      },
+      {
+        id: "L15", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Woman: How did your interview with the architecture firm go?\nMan: Honestly, I thought I blew it when I stumbled over the first question, but they called me back for a second round.\nNarrator: What does the man mean?",
+        question: "What does the man mean?",
+        options: [
+          "He feared he had failed, yet he advanced to the next stage.",
+          "He literally dropped his portfolio during the first question.",
+          "The firm rejected him immediately after the interview.",
+          "He refused to return for a second interview."
+        ],
+        answer: 0,
+        explanation: "Benar: Idiom 'blew it' berarti mengacaukan/gagal. Kontras 'but they called me back' menunjukkan ia justru lolos ke tahap berikutnya."
+      },
+      {
+        id: "L16", section: "listening", part: "Part A: Short Conversation", category: "Negative / Comparative",
+        script: "Man: Do you think the new textbook is better than the previous edition?\nWoman: Not really. It costs twice as much, yet it barely covers any new research.\nNarrator: What does the woman say about the new textbook?",
+        question: "What does the woman say about the new textbook?",
+        options: [
+          "It is much more expensive without offering much new content.",
+          "It is worth paying double because of the updated studies.",
+          "It covers twice as much research as the previous edition.",
+          "It is cheaper than the older version."
+        ],
+        answer: 0,
+        explanation: "Benar: 'costs twice as much' (dua kali lebih mahal) dan 'barely covers any new research' (hampir tidak memuat riset baru). Pengecoh C menukar subjek perbandingan."
+      },
+      {
+        id: "L17", section: "listening", part: "Part A: Short Conversation", category: "Wrong-Speaker Trap",
+        script: "Woman: I can't believe David got promoted to regional director after only two years.\nMan: Neither can I—though he did manage to double sales in the eastern district.\nNarrator: What does the man imply about David?",
+        question: "What does the man imply about David?",
+        options: [
+          "His rapid promotion is understandable given his strong sales record.",
+          "He does not deserve the promotion at all.",
+          "He was transferred away from the eastern district.",
+          "He refused the position of regional director."
+        ],
+        answer: 0,
+        explanation: "Benar: Awalnya pria itu terkejut ('Neither can I'), namun klausa kontras 'though he did manage to double sales' menegaskan promosi itu layak karena prestasinya."
+      },
+      {
+        id: "L18", section: "listening", part: "Part A: Short Conversation", category: "Sound-Alike & Idiom",
+        script: "Man: Should we ask Professor Chen for an extension on the lab report?\nWoman: I wouldn't count on it. She rarely bends the rules, even for minor emergencies.\nNarrator: What does the woman mean?",
+        question: "What does the woman mean?",
+        options: [
+          "The professor is unlikely to grant an extension.",
+          "They should count the number of rules in the syllabus.",
+          "Professor Chen frequently grants extensions for lab reports.",
+          "They should turn in the report without any data."
+        ],
+        answer: 0,
+        explanation: "Benar: 'I wouldn't count on it' berarti jangan berharap itu terjadi, diperkuat oleh 'rarely bends the rules' (jarang melonggarkan aturan). Pengecoh B adalah jebakan kata literal 'count'."
+      },
+      {
+        id: "L19", section: "listening", part: "Part A: Short Conversation", category: "Passive & Causative",
+        script: "Woman: Why are all the computers in Room 302 turned off?\nMan: The university is having the network cables replaced all afternoon.\nNarrator: What does the man say about the computers?",
+        question: "What does the man say about the computers?",
+        options: [
+          "Workers are upgrading the network wiring in the room.",
+          "Students accidentally unplugged the network cables.",
+          "The university is selling the old computers in Room 302.",
+          "The room is permanently closed for the rest of the semester."
+        ],
+        answer: 0,
+        explanation: "Benar: Kausatif pasif 'having the network cables replaced' berarti kampus sedang meminta teknisi mengganti kabel jaringan."
+      },
+      {
+        id: "L20", section: "listening", part: "Part A: Short Conversation", category: "Conditional & Wish",
+        script: "Man: Had we taken the express train, we would have reached the museum before closing.\nWoman: Well, at least we didn't miss the dinner reservation afterward.\nNarrator: What can be inferred from the conversation?",
+        question: "What can be inferred from the conversation?",
+        options: [
+          "They arrived at the museum too late, though they made it to dinner.",
+          "They took the express train and toured the entire museum.",
+          "They missed both the museum and the dinner reservation.",
+          "The museum stayed open late for their arrival."
+        ],
+        answer: 0,
+        explanation: "Benar: Inversi Conditional Type 3 'Had we taken... we would have reached' berarti mereka tidak naik kereta ekspres dan terlambat ke museum, namun 'didn't miss the dinner' berarti sempat makan malam."
+      },
+      {
+        id: "L21", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Woman: I hear the dean's proposal to cut art funding didn't go over well with the faculty.\nMan: That's putting it mildly! Over fifty professors signed a petition overnight.\nNarrator: What does the man mean?",
+        question: "What does the man mean?",
+        options: [
+          "The faculty strongly opposed the dean's proposal.",
+          "The faculty gently suggested minor changes to the proposal.",
+          "Fifty professors signed a letter supporting the budget cuts.",
+          "The dean withdrew the proposal before the faculty heard about it."
+        ],
+        answer: 0,
+        explanation: "Benar: 'That's putting it mildly!' berarti kenyataannya jauh lebih keras/serius daripada yang diungkapkan wanita itu. Pengecoh C membalik tujuan petisi."
+      },
+      {
+        id: "L22", section: "listening", part: "Part A: Short Conversation", category: "Double Negative",
+        script: "Man: Did the keynote speaker clarify the environmental impact of the dam?\nWoman: Her talk wasn't entirely uninformative, though she avoided addressing local displacement.\nNarrator: What does the woman say about the speaker?",
+        question: "What does the woman say about the speaker?",
+        options: [
+          "She provided some useful details, but omitted an important issue.",
+          "Her talk contained no useful information whatsoever.",
+          "She focused entirely on the issue of local displacement.",
+          "She refused to answer questions about the dam's construction."
+        ],
+        answer: 0,
+        explanation: "Benar: Double negative 'wasn't entirely uninformative' berarti cukup informatif sebagian, tetapi ia menghindari topik pemindahan penduduk lokal."
+      },
+      {
+        id: "L23", section: "listening", part: "Part A: Short Conversation", category: "Sound-Alike Trap",
+        script: "Woman: Did you manage to find a seat in the auditorium?\nMan: Barely—I had to stand in the aisle for the first twenty minutes.\nNarrator: What does the man mean?",
+        question: "What does the man mean?",
+        options: [
+          "He had great difficulty getting a place to sit.",
+          "He found a front-row seat on a small island.",
+          "He stood up to leave after twenty minutes.",
+          "The auditorium was mostly empty when he arrived."
+        ],
+        answer: 0,
+        explanation: "Benar: 'Barely' berarti hampir tidak bisa, diperkuat oleh fakta ia harus berdiri di lorong ('aisle'). Pengecoh B adalah jebakan bunyi mirip ('aisle' vs 'island')."
+      },
+      {
+        id: "L24", section: "listening", part: "Part A: Short Conversation", category: "Wrong-Speaker Trap",
+        script: "Man: Are you joining the field trip to the botanical gardens on Saturday?\nWoman: I'd love to, but I promised to help my brother move into his new apartment.\nNarrator: What will the woman probably do on Saturday?",
+        question: "What will the woman probably do on Saturday?",
+        options: [
+          "Assist her brother with relocating.",
+          "Attend the field trip to the botanical gardens.",
+          "Invite her brother to visit the campus gardens.",
+          "Postpone moving into her own apartment."
+        ],
+        answer: 0,
+        explanation: "Benar: Ia menolak secara halus ('I'd love to, but...') karena sudah berjanji membantu saudara laki-lakinya pindah apartemen."
+      },
+      {
+        id: "L25", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Woman: You look exhausted. Did you spend all night writing that literature review?\nMan: Almost. I finally wrapped it up around three in the morning.\nNarrator: What does the man mean?",
+        question: "What does the man mean?",
+        options: [
+          "He completed the paper very late at night.",
+          "He accidentally tore up the review at three o'clock.",
+          "He wrapped the printed paper in a gift box.",
+          "He stopped working on it before finishing."
+        ],
+        answer: 0,
+        explanation: "Benar: Phrasal verb 'wrapped it up' berarti menyelesaikannya. Pengecoh C adalah jebakan literal ('wrap')."
+      },
+      {
+        id: "L26", section: "listening", part: "Part A: Short Conversation", category: "Emphatic 'Do'",
+        script: "Man: I don't think the department has enough microscopes for thirty students.\nWoman: Actually, they did order ten new ones last month, so we should be fine.\nNarrator: What does the woman mean?",
+        question: "What does the woman mean?",
+        options: [
+          "Additional equipment has already been purchased.",
+          "Ten microscopes were broken last month.",
+          "The class will have to share only ten microscopes.",
+          "The department still needs to place an order."
+        ],
+        answer: 0,
+        explanation: "Benar: Penekanan 'did order' menegaskan bahwa departemen benar-benar sudah memesan sepuluh mikroskop baru bulan lalu."
+      },
+      {
+        id: "L27", section: "listening", part: "Part A: Short Conversation", category: "Negative / Exception",
+        script: "Woman: Has everyone in the research group submitted their slides?\nMan: Everyone except Kevin, whose data set is still running in the lab.\nNarrator: What does the man imply about Kevin?",
+        question: "What does the man imply about Kevin?",
+        options: [
+          "He has not finished processing his data yet.",
+          "He dropped out of the research group.",
+          "He submitted his slides earlier than everyone else.",
+          "He refused to share his data with the lab."
+        ],
+        answer: 0,
+        explanation: "Benar: 'Everyone except Kevin, whose data set is still running' menyiratkan Kevin belum selesai karena pengolahan datanya masih berjalan."
+      },
+      {
+        id: "L28", section: "listening", part: "Part A: Short Conversation", category: "Idiom & Implied Meaning",
+        script: "Man: Should I wear a suit to the informal department mixer?\nWoman: I wouldn't go overboard—most people just wear smart casual.\nNarrator: What does the woman advise the man?",
+        question: "What does the woman advise the man?",
+        options: [
+          "He does not need to dress overly formally.",
+          "He should stay away from the boat deck.",
+          "A formal suit is strictly required for the mixer.",
+          "He should avoid attending the event altogether."
+        ],
+        answer: 0,
+        explanation: "Benar: Idiom 'go overboard' berarti berlebihan. Diikuti saran 'smart casual', ia menyarankan agar tidak berpakaian terlalu formal. Pengecoh B adalah jebakan literal ('overboard')."
+      },
+      {
+        id: "L29", section: "listening", part: "Part A: Short Conversation", category: "Agreement & Surprise",
+        script: "Woman: I just checked the online portal—our grant application was officially funded!\nMan: You're kidding! After all those revisions, I was beginning to lose hope.\nNarrator: How does the man react to the news?",
+        question: "How does the man react to the news?",
+        options: [
+          "He is shocked and delighted by the approval.",
+          "He thinks the woman is making a cruel joke.",
+          "He wants to withdraw the application immediately.",
+          "He refuses to make any more revisions."
+        ],
+        answer: 0,
+        explanation: "Benar: 'You're kidding!' di sini adalah ekspresi terkejut positif dan senang, bukan tuduhan bercanda secara harfiah (pengecoh B)."
+      },
+      {
+        id: "L30", section: "listening", part: "Part A: Short Conversation", category: "Conditional & Wish",
+        script: "Man: If only the campus shuttle ran every ten minutes instead of every half hour.\nWoman: Tell me about it! I missed my first lecture twice last week because of it.\nNarrator: What do the speakers agree about?",
+        question: "What do the speakers agree about?",
+        options: [
+          "The campus shuttle operates too infrequently.",
+          "The shuttle should stop running every ten minutes.",
+          "They both prefer walking instead of taking the shuttle.",
+          "The first lecture should be moved thirty minutes later."
+        ],
+        answer: 0,
+        explanation: "Benar: 'If only...' mengekspresikan harapan terhadap situasi saat ini, dan 'Tell me about it!' menandakan persetujuan penuh bahwa jadwal shuttle terlalu jarang."
+      },
+
+      // ==================== PART B: LONGER CONVERSATIONS (L31–L38, 2 SETS) ====================
+      {
+        id: "L31", section: "listening", part: "Part B: Longer Conversation (Set 1)", category: "Main Topic",
+        script: "Woman: Excuse me, Professor Henderson, do you have a minute to talk about the fieldwork project?\nMan: Sure, Maya. Have you decided on a site for your wetland bird survey?\nWoman: That's actually why I stopped by. I wanted to use Miller's Marsh, but the county closed the main boardwalk for repairs.\nMan: Oh, that complicates things. Did they say how long it will be closed?\nWoman: At least three weeks, which means I'd miss the peak migration window.\nMan: In that case, you might consider Cedar Creek Reserve. It's slightly farther, but the observation towers are open and the species diversity is comparable.\nWoman: That sounds promising. Do I need a special research permit there?\nMan: Yes, submit the brief form on the ecology department website by Friday, and I'll sign off on it.\nNarrator: Why does the woman visit Professor Henderson?",
+        question: "Why does the woman visit Professor Henderson?",
+        options: [
+          "To find an alternative site for her field survey.",
+          "To complain about the ecology department's website.",
+          "To ask for a three-week extension on her final paper.",
+          "To request funding to repair a wooden boardwalk."
+        ],
+        answer: 0,
+        explanation: "Benar: Maya menemui profesornya karena lokasi survei awalnya (Miller's Marsh) ditutup untuk perbaikan sehingga perlu lokasi alternatif."
+      },
+      {
+        id: "L32", section: "listening", part: "Part B: Longer Conversation (Set 1)", category: "Factual Detail",
+        script: "Woman: Excuse me, Professor Henderson, do you have a minute to talk about the fieldwork project?\nMan: Sure, Maya. Have you decided on a site for your wetland bird survey?\nWoman: That's actually why I stopped by. I wanted to use Miller's Marsh, but the county closed the main boardwalk for repairs.\nMan: Oh, that complicates things. Did they say how long it will be closed?\nWoman: At least three weeks, which means I'd miss the peak migration window.\nMan: In that case, you might consider Cedar Creek Reserve. It's slightly farther, but the observation towers are open and the species diversity is comparable.\nWoman: That sounds promising. Do I need a special research permit there?\nMan: Yes, submit the brief form on the ecology department website by Friday, and I'll sign off on it.\nNarrator: Why can't the woman wait until Miller's Marsh reopens?",
+        question: "Why can't the woman wait until Miller's Marsh reopens?",
+        options: [
+          "She would miss the peak bird migration period.",
+          "The observation towers at Miller's Marsh were demolished.",
+          "Professor Henderson is leaving for a three-week conference.",
+          "Her research permit expires before Friday."
+        ],
+        answer: 0,
+        explanation: "Benar: Ia menyebutkan penutupan selama minimal tiga minggu membuatnya akan melewatkan puncak migrasi burung ('peak migration window')."
+      },
+      {
+        id: "L33", section: "listening", part: "Part B: Longer Conversation (Set 1)", category: "Factual Detail",
+        script: "Woman: Excuse me, Professor Henderson, do you have a minute to talk about the fieldwork project?\nMan: Sure, Maya. Have you decided on a site for your wetland bird survey?\nWoman: That's actually why I stopped by. I wanted to use Miller's Marsh, but the county closed the main boardwalk for repairs.\nMan: Oh, that complicates things. Did they say how long it will be closed?\nWoman: At least three weeks, which means I'd miss the peak migration window.\nMan: In that case, you might consider Cedar Creek Reserve. It's slightly farther, but the observation towers are open and the species diversity is comparable.\nWoman: That sounds promising. Do I need a special research permit there?\nMan: Yes, submit the brief form on the ecology department website by Friday, and I'll sign off on it.\nNarrator: What advantage of Cedar Creek Reserve does the professor mention?",
+        question: "What advantage of Cedar Creek Reserve does the professor mention?",
+        options: [
+          "Its observation towers are open and its species diversity is similar.",
+          "It is much closer to campus than Miller's Marsh.",
+          "Researchers do not need any permits to enter the reserve.",
+          "It has newly constructed boardwalks funded by the county."
+        ],
+        answer: 0,
+        explanation: "Benar: Profesor menyebut menara observasinya terbuka dan keragaman spesiesnya sebanding ('comparable'). Pengecoh B membalik fakta ('slightly farther')."
+      },
+      {
+        id: "L34", section: "listening", part: "Part B: Longer Conversation (Set 1)", category: "Next Action",
+        script: "Woman: Excuse me, Professor Henderson, do you have a minute to talk about the fieldwork project?\nMan: Sure, Maya. Have you decided on a site for your wetland bird survey?\nWoman: That's actually why I stopped by. I wanted to use Miller's Marsh, but the county closed the main boardwalk for repairs.\nMan: Oh, that complicates things. Did they say how long it will be closed?\nWoman: At least three weeks, which means I'd miss the peak migration window.\nMan: In that case, you might consider Cedar Creek Reserve. It's slightly farther, but the observation towers are open and the species diversity is comparable.\nWoman: That sounds promising. Do I need a special research permit there?\nMan: Yes, submit the brief form on the ecology department website by Friday, and I'll sign off on it.\nNarrator: What must the woman do before Friday?",
+        question: "What must the woman do before Friday?",
+        options: [
+          "Submit a research permit form online.",
+          "Repair the boardwalk at Miller's Marsh.",
+          "Meet the county park director in person.",
+          "Complete the entire bird survey before the weekend."
+        ],
+        answer: 0,
+        explanation: "Benar: Profesor meminta Maya mengirimkan formulir izin penelitian melalui situs web departemen ekologi paling lambat hari Jumat."
+      },
+      {
+        id: "L35", section: "listening", part: "Part B: Longer Conversation (Set 2)", category: "Main Topic",
+        script: "Man: Hi, I was told at the front desk that this is where I apply for an interlibrary loan.\nWoman: That's right. Do you have the citation details for the material you need?\nMan: Yes, it's a 1968 sociology dissertation published at the University of Chicago.\nWoman: Let me check our partner catalog... We don't hold it digitally, so we'll need to request a microfilm reel or a physical copy.\nMan: How long does that usually take?\nWoman: About seven to ten business days, though sometimes a week longer during finals.\nMan: I see. My thesis draft is due in two weeks, so I'll put in the request right now. Is there any fee?\nWoman: For enrolled graduate students, the service is free as long as the item is returned on time.\nNarrator: What is the man trying to obtain?",
+        question: "What is the man trying to obtain?",
+        options: [
+          "A historical dissertation from another university.",
+          "A digital textbook written by the librarian.",
+          "A fee waiver for overdue library books.",
+          "A permanent pass to the front desk archives."
+        ],
+        answer: 0,
+        explanation: "Benar: Ia mengajukan interlibrary loan untuk memperoleh disertasi sosiologi tahun 1968 dari University of Chicago."
+      },
+      {
+        id: "L36", section: "listening", part: "Part B: Longer Conversation (Set 2)", category: "Factual Detail",
+        script: "Man: Hi, I was told at the front desk that this is where I apply for an interlibrary loan.\nWoman: That's right. Do you have the citation details for the material you need?\nMan: Yes, it's a 1968 sociology dissertation published at the University of Chicago.\nWoman: Let me check our partner catalog... We don't hold it digitally, so we'll need to request a microfilm reel or a physical copy.\nMan: How long does that usually take?\nWoman: About seven to ten business days, though sometimes a week longer during finals.\nMan: I see. My thesis draft is due in two weeks, so I'll put in the request right now. Is there any fee?\nWoman: For enrolled graduate students, the service is free as long as the item is returned on time.\nNarrator: Why can't the man download the dissertation immediately?",
+        question: "Why can't the man download the dissertation immediately?",
+        options: [
+          "The partner catalog does not have a digital copy.",
+          "Only faculty members are allowed to access digital files.",
+          "The library website is down for maintenance.",
+          "He forgot to bring the citation details."
+        ],
+        answer: 0,
+        explanation: "Benar: Pustakawan mengatakan katalog mitra tidak memiliki versi digitalnya sehingga harus memesan mikrofilm atau salinan fisik."
+      },
+      {
+        id: "L37", section: "listening", part: "Part B: Longer Conversation (Set 2)", category: "Inference",
+        script: "Man: Hi, I was told at the front desk that this is where I apply for an interlibrary loan.\nWoman: That's right. Do you have the citation details for the material you need?\nMan: Yes, it's a 1968 sociology dissertation published at the University of Chicago.\nWoman: Let me check our partner catalog... We don't hold it digitally, so we'll need to request a microfilm reel or a physical copy.\nMan: How long does that usually take?\nWoman: About seven to ten business days, though sometimes a week longer during finals.\nMan: I see. My thesis draft is due in two weeks, so I'll put in the request right now. Is there any fee?\nWoman: For enrolled graduate students, the service is free as long as the item is returned on time.\nNarrator: Why is the man concerned about the processing time?",
+        question: "Why is the man concerned about the processing time?",
+        options: [
+          "His thesis draft is due shortly after the typical delivery window.",
+          "He is leaving the university permanently next week.",
+          "Finals week begins tomorrow morning.",
+          "The dissertation cannot be renewed once it arrives."
+        ],
+        answer: 0,
+        explanation: "Benar: Pengiriman membutuhkan 7–10 hari kerja sementara draf tesisnya jatuh tempo dalam dua minggu, sehingga waktunya sangat mepet."
+      },
+      {
+        id: "L38", section: "listening", part: "Part B: Longer Conversation (Set 2)", category: "Factual Detail",
+        script: "Man: Hi, I was told at the front desk that this is where I apply for an interlibrary loan.\nWoman: That's right. Do you have the citation details for the material you need?\nMan: Yes, it's a 1968 sociology dissertation published at the University of Chicago.\nWoman: Let me check our partner catalog... We don't hold it digitally, so we'll need to request a microfilm reel or a physical copy.\nMan: How long does that usually take?\nWoman: About seven to ten business days, though sometimes a week longer during finals.\nMan: I see. My thesis draft is due in two weeks, so I'll put in the request right now. Is there any fee?\nWoman: For enrolled graduate students, the service is free as long as the item is returned on time.\nNarrator: What condition applies to the free service?",
+        question: "What condition applies to the free service?",
+        options: [
+          "The borrowed material must be returned by its due date.",
+          "The student must order a digital backup copy.",
+          "The request must be signed by a sociology professor.",
+          "The student must pay a refundable deposit for microfilm."
+        ],
+        answer: 0,
+        explanation: "Benar: Layanan ini gratis bagi mahasiswa pascasarjana terdaftar selama barang dikembalikan tepat waktu ('returned on time')."
+      },
+
+      // ==================== PART C: ACADEMIC TALKS (L39–L50, 3 SETS) ====================
+      {
+        id: "L39", section: "listening", part: "Part C: Academic Talk (Set 1)", category: "Main Topic",
+        script: "Professor: Today we're examining the phenomenon of urban heat islands. As cities replace vegetation and soil with asphalt and concrete, local temperatures rise noticeably compared to surrounding rural areas. This occurs for two primary reasons. First, dark building materials absorb and retain solar radiation throughout the day and release it slowly at night. Second, reduced tree cover diminishes evapotranspiration—the natural cooling process by which plants release water vapor. Consequently, urban areas not only experience higher peak daytime temperatures, they also cool down far less overnight, increasing energy demand for air conditioning and intensifying heat-related health risks. To counteract this effect, urban planners increasingly advocate green roofs and reflective paving materials.\nNarrator: What is the main purpose of the lecture?",
+        question: "What is the main purpose of the lecture?",
+        options: [
+          "To explain the causes, impacts, and mitigation of urban heat islands.",
+          "To compare agricultural output in rural and metropolitan regions.",
+          "To argue against the use of air conditioning in historic cities.",
+          "To describe how evapotranspiration causes severe flooding in cities."
+        ],
+        answer: 0,
+        explanation: "Benar: Kuliah menjelaskan penyebab (material gelap & kurangnya vegetasi), dampak (suhu malam tinggi, risiko kesehatan), dan solusi (atap hijau & permukaan reflektif) dari urban heat islands."
+      },
+      {
+        id: "L40", section: "listening", part: "Part C: Academic Talk (Set 1)", category: "Factual Detail",
+        script: "Professor: Today we're examining the phenomenon of urban heat islands. As cities replace vegetation and soil with asphalt and concrete, local temperatures rise noticeably compared to surrounding rural areas. This occurs for two primary reasons. First, dark building materials absorb and retain solar radiation throughout the day and release it slowly at night. Second, reduced tree cover diminishes evapotranspiration—the natural cooling process by which plants release water vapor. Consequently, urban areas not only experience higher peak daytime temperatures, they also cool down far less overnight, increasing energy demand for air conditioning and intensifying heat-related health risks. To counteract this effect, urban planners increasingly advocate green roofs and reflective paving materials.\nNarrator: According to the professor, what is evapotranspiration?",
+        question: "According to the professor, what is evapotranspiration?",
+        options: [
+          "A natural cooling process where plants release water vapor.",
+          "The slow release of stored heat from dark asphalt at night.",
+          "A synthetic coating applied to reflective paving materials.",
+          "The accumulation of exhaust fumes above dense skyscrapers."
+        ],
+        answer: 0,
+        explanation: "Benar: Profesor mendefinisikannya secara eksplisit sebagai proses pendinginan alami saat tumbuhan melepaskan uap air."
+      },
+      {
+        id: "L41", section: "listening", part: "Part C: Academic Talk (Set 1)", category: "Factual Detail",
+        script: "Professor: Today we're examining the phenomenon of urban heat islands. As cities replace vegetation and soil with asphalt and concrete, local temperatures rise noticeably compared to surrounding rural areas. This occurs for two primary reasons. First, dark building materials absorb and retain solar radiation throughout the day and release it slowly at night. Second, reduced tree cover diminishes evapotranspiration—the natural cooling process by which plants release water vapor. Consequently, urban areas not only experience higher peak daytime temperatures, they also cool down far less overnight, increasing energy demand for air conditioning and intensifying heat-related health risks. To counteract this effect, urban planners increasingly advocate green roofs and reflective paving materials.\nNarrator: Why do cities cool down less overnight than rural areas?",
+        question: "Why do cities cool down less overnight than rural areas?",
+        options: [
+          "Dark materials gradually release solar heat absorbed during the day.",
+          "Rural areas run more air conditioners after sunset.",
+          "Tree canopies trap warm air close to the rural soil.",
+          "Concrete absorbs water vapor faster at night."
+        ],
+        answer: 0,
+        explanation: "Benar: Material bangunan gelap menyerap dan menyimpan radiasi matahari di siang hari lalu melepaskannya perlahan pada malam hari."
+      },
+      {
+        id: "L42", section: "listening", part: "Part C: Academic Talk (Set 1)", category: "Inference / Detail",
+        script: "Professor: Today we're examining the phenomenon of urban heat islands. As cities replace vegetation and soil with asphalt and concrete, local temperatures rise noticeably compared to surrounding rural areas. This occurs for two primary reasons. First, dark building materials absorb and retain solar radiation throughout the day and release it slowly at night. Second, reduced tree cover diminishes evapotranspiration—the natural cooling process by which plants release water vapor. Consequently, urban areas not only experience higher peak daytime temperatures, they also cool down far less overnight, increasing energy demand for air conditioning and intensifying heat-related health risks. To counteract this effect, urban planners increasingly advocate green roofs and reflective paving materials.\nNarrator: Which solution do urban planners recommend to reduce urban heat?",
+        question: "Which solution do urban planners recommend to reduce urban heat?",
+        options: [
+          "Installing green roofs and using reflective paving.",
+          "Replacing all city parks with wider asphalt highways.",
+          "Painting residential rooftops a darker shade to store heat.",
+          "Limiting electricity usage to overnight hours only."
+        ],
+        answer: 0,
+        explanation: "Benar: Perencana kota mendorong penggunaan 'green roofs' (atap hijau) dan 'reflective paving materials' (permukaan jalan reflektif)."
+      },
+      {
+        id: "L43", section: "listening", part: "Part C: Academic Talk (Set 2)", category: "Main Topic",
+        script: "Professor: When we think of ancient writing systems, Egyptian hieroglyphs often come to mind. Yet for over a millennium after the last known hieroglyphic inscription in 394 C.E., scholars could not read them at all. That changed with the discovery of the Rosetta Stone in 1799. This granodiorite slab carried the same royal decree inscribed in three scripts: Egyptian hieroglyphs, Demotic script, and ancient Greek. Because scholars already understood ancient Greek, they used it as a comparative key. It still took more than two decades before Jean-François Champollion deciphered the stone in 1822, proving that hieroglyphs represented both phonetic sounds and symbolic ideas rather than purely pictographs.\nNarrator: What is the lecture mainly about?",
+        question: "What is the lecture mainly about?",
+        options: [
+          "How the Rosetta Stone enabled scholars to decipher Egyptian hieroglyphs.",
+          "The political events that caused the fall of the Ptolemaic dynasty.",
+          "Why ancient Greek eventually replaced Demotic script in Europe.",
+          "Techniques used to carve royal decrees into granodiorite slabs."
+        ],
+        answer: 0,
+        explanation: "Benar: Kuliah membahas peran Batu Rosetta sebagai kunci perbandingan tiga aksara yang memungkinkan Champollion menguraikan hieroglif Mesir."
+      },
+      {
+        id: "L44", section: "listening", part: "Part C: Academic Talk (Set 2)", category: "Factual Detail",
+        script: "Professor: When we think of ancient writing systems, Egyptian hieroglyphs often come to mind. Yet for over a millennium after the last known hieroglyphic inscription in 394 C.E., scholars could not read them at all. That changed with the discovery of the Rosetta Stone in 1799. This granodiorite slab carried the same royal decree inscribed in three scripts: Egyptian hieroglyphs, Demotic script, and ancient Greek. Because scholars already understood ancient Greek, they used it as a comparative key. It still took more than two decades before Jean-François Champollion deciphered the stone in 1822, proving that hieroglyphs represented both phonetic sounds and symbolic ideas rather than purely pictographs.\nNarrator: Why was ancient Greek crucial to deciphering the Rosetta Stone?",
+        question: "Why was ancient Greek crucial to deciphering the Rosetta Stone?",
+        options: [
+          "Scholars could already read ancient Greek and use it for comparison.",
+          "Ancient Greek was the only script carved onto the front of the slab.",
+          "Champollion had invented ancient Greek as a phonetic alphabet.",
+          "The Greek section contained a dictionary of every Egyptian symbol."
+        ],
+        answer: 0,
+        explanation: "Benar: Karena para ilmuwan sudah memahami bahasa Yunani kuno, bagian tersebut digunakan sebagai kunci perbandingan untuk dekret yang sama."
+      },
+      {
+        id: "L45", section: "listening", part: "Part C: Academic Talk (Set 2)", category: "Factual Detail",
+        script: "Professor: When we think of ancient writing systems, Egyptian hieroglyphs often come to mind. Yet for over a millennium after the last known hieroglyphic inscription in 394 C.E., scholars could not read them at all. That changed with the discovery of the Rosetta Stone in 1799. This granodiorite slab carried the same royal decree inscribed in three scripts: Egyptian hieroglyphs, Demotic script, and ancient Greek. Because scholars already understood ancient Greek, they used it as a comparative key. It still took more than two decades before Jean-François Champollion deciphered the stone in 1822, proving that hieroglyphs represented both phonetic sounds and symbolic ideas rather than purely pictographs.\nNarrator: What misconception did Champollion's breakthrough overturn?",
+        question: "What misconception did Champollion's breakthrough overturn?",
+        options: [
+          "That hieroglyphs were strictly pictographs rather than phonetic too.",
+          "That the Rosetta Stone was carved entirely in Latin.",
+          "That Demotic script was older than hieroglyphic writing.",
+          "That hieroglyphs were still widely read during the Renaissance."
+        ],
+        answer: 0,
+        explanation: "Benar: Champollion membuktikan hieroglif melambangkan bunyi fonetik sekaligus ide simbolis, bukan sekadar piktograf murni."
+      },
+      {
+        id: "L46", section: "listening", part: "Part C: Academic Talk (Set 2)", category: "Inference",
+        script: "Professor: When we think of ancient writing systems, Egyptian hieroglyphs often come to mind. Yet for over a millennium after the last known hieroglyphic inscription in 394 C.E., scholars could not read them at all. That changed with the discovery of the Rosetta Stone in 1799. This granodiorite slab carried the same royal decree inscribed in three scripts: Egyptian hieroglyphs, Demotic script, and ancient Greek. Because scholars already understood ancient Greek, they used it as a comparative key. It still took more than two decades before Jean-François Champollion deciphered the stone in 1822, proving that hieroglyphs represented both phonetic sounds and symbolic ideas rather than purely pictographs.\nNarrator: What does the twenty-three-year gap between 1799 and 1822 imply?",
+        question: "What does the twenty-three-year gap between 1799 and 1822 imply?",
+        options: [
+          "Deciphering the stone remained a complex intellectual challenge.",
+          "The Rosetta Stone was lost shortly after its discovery in 1799.",
+          "No scholars examined the slab until Champollion found it in 1822.",
+          "The Greek inscription was erased before translation began."
+        ],
+        answer: 0,
+        explanation: "Benar: Jeda lebih dari dua dekade menyiratkan bahwa proses penguraian hieroglif sangat rumit dan menantang meskipun ada kunci Yunani."
+      },
+      {
+        id: "L47", section: "listening", part: "Part C: Academic Talk (Set 3)", category: "Main Topic",
+        script: "Professor: In behavioral ecology, the concept of keystone species highlights how a single organism can exert a disproportionate influence on an entire ecosystem. Consider the sea otter along the northern Pacific coast. Sea otters prey heavily on sea urchins, which graze on giant kelp. During the nineteenth century, fur hunters nearly wiped out sea otter populations. Without their primary predator, sea urchin numbers exploded, and vast underwater kelp forests were reduced to barren seafloors known as urchin barrens. When legal protections allowed otters to recover in the twentieth century, urchin populations fell back into balance and the kelp forests regenerated, restoring habitat for dozens of fish and invertebrate species.\nNarrator: What is the professor's primary point about keystone species?",
+        question: "What is the professor's primary point about keystone species?",
+        options: [
+          "A single species can disproportionately shape the health of its ecosystem.",
+          "Predators are generally less important than plants in marine food webs.",
+          "Kelp forests thrive best when sea urchins are completely undisturbed.",
+          "Legal protections rarely succeed in restoring endangered marine mammals."
+        ],
+        answer: 0,
+        explanation: "Benar: Poin utama adalah satu spesies kunci (sea otter) dapat memberi pengaruh yang sangat besar dan tidak proporsional terhadap keseimbangan ekosistem."
+      },
+      {
+        id: "L48", section: "listening", part: "Part C: Academic Talk (Set 3)", category: "Factual Detail",
+        script: "Professor: In behavioral ecology, the concept of keystone species highlights how a single organism can exert a disproportionate influence on an entire ecosystem. Consider the sea otter along the northern Pacific coast. Sea otters prey heavily on sea urchins, which graze on giant kelp. During the nineteenth century, fur hunters nearly wiped out sea otter populations. Without their primary predator, sea urchin numbers exploded, and vast underwater kelp forests were reduced to barren seafloors known as urchin barrens. When legal protections allowed otters to recover in the twentieth century, urchin populations fell back into balance and the kelp forests regenerated, restoring habitat for dozens of fish and invertebrate species.\nNarrator: What happened when sea otter populations declined sharply in the nineteenth century?",
+        question: "What happened when sea otter populations declined sharply in the nineteenth century?",
+        options: [
+          "Sea urchin numbers surged and destroyed giant kelp forests.",
+          "Kelp forests expanded rapidly across the northern Pacific.",
+          "Fur hunters began harvesting sea urchins instead of otters.",
+          "Dozens of new fish species migrated into the urchin barrens."
+        ],
+        answer: 0,
+        explanation: "Benar: Tanpa predator utamanya, populasi bulu babi ('sea urchins') meledak dan menghabisi hutan kelp menjadi 'urchin barrens'."
+      },
+      {
+        id: "L49", section: "listening", part: "Part C: Academic Talk (Set 3)", category: "Vocabulary / Term",
+        script: "Professor: In behavioral ecology, the concept of keystone species highlights how a single organism can exert a disproportionate influence on an entire ecosystem. Consider the sea otter along the northern Pacific coast. Sea otters prey heavily on sea urchins, which graze on giant kelp. During the nineteenth century, fur hunters nearly wiped out sea otter populations. Without their primary predator, sea urchin numbers exploded, and vast underwater kelp forests were reduced to barren seafloors known as urchin barrens. When legal protections allowed otters to recover in the twentieth century, urchin populations fell back into balance and the kelp forests regenerated, restoring habitat for dozens of fish and invertebrate species.\nNarrator: What are 'urchin barrens'?",
+        question: "What are 'urchin barrens'?",
+        options: [
+          "Seafloors stripped bare of kelp by unchecked sea urchin grazing.",
+          "Protected marine reserves designed exclusively for sea otters.",
+          "Deep ocean trenches where kelp grows without sunlight.",
+          "Coastal markets where fur hunters traded sea otter pelts."
+        ],
+        answer: 0,
+        explanation: "Benar: Profesor mendefinisikan 'urchin barrens' sebagai dasar laut gersang akibat hutan kelp yang habis dimakan bulu babi tak terkendali."
+      },
+      {
+        id: "L50", section: "listening", part: "Part C: Academic Talk (Set 3)", category: "Inference",
+        script: "Professor: In behavioral ecology, the concept of keystone species highlights how a single organism can exert a disproportionate influence on an entire ecosystem. Consider the sea otter along the northern Pacific coast. Sea otters prey heavily on sea urchins, which graze on giant kelp. During the nineteenth century, fur hunters nearly wiped out sea otter populations. Without their primary predator, sea urchin numbers exploded, and vast underwater kelp forests were reduced to barren seafloors known as urchin barrens. When legal protections allowed otters to recover in the twentieth century, urchin populations fell back into balance and the kelp forests regenerated, restoring habitat for dozens of fish and invertebrate species.\nNarrator: What can be inferred about the ecological recovery in the twentieth century?",
+        question: "What can be inferred about the ecological recovery in the twentieth century?",
+        options: [
+          "Conservation laws can trigger indirect benefits across multiple species.",
+          "Kelp forests regenerated before sea otters returned to the coast.",
+          "Sea urchins became permanently extinct along the Pacific coast.",
+          "Protecting otters harmed fish and invertebrate biodiversity."
+        ],
+        answer: 0,
+        explanation: "Benar: Perlindungan hukum memulihkan berang-berang laut, yang secara tidak langsung memulihkan hutan kelp serta habitat bagi puluhan spesies ikan dan invertebrata."
+      }
+    ];
+
+    // Section 2: 40 FULL UNIQUE QUESTIONS (Q1–15 Sentence Completion, Q16–40 Written Expression)
+    const STRUCTURE_QUESTIONS = [
+      // 1–15: Sentence Completion (High-Difficulty ETS Level 1: 550–600+ Precision)
+      {
+        id: "S1", section: "structure", type: "completion", category: "Negative / Restrictive Inversion",
+        question: "Only by analyzing the isotope ratios preserved in ancient polar ice cores ________ reconstruct rapid temperature fluctuations that occurred millennia ago.",
+        options: [
+          "climatologists can",
+          "can climatologists",
+          "that climatologists can",
+          "climatologists who can"
+        ],
+        answer: 1,
+        explanation: "Frasa pembatas 'Only by + gerund' di awal kalimat memicu inversi pada klausa utama (pola tanya): modal 'can' + subjek 'climatologists' + verb dasar 'reconstruct'."
+      },
+      {
+        id: "S2", section: "structure", type: "completion", category: "Reduced Adjective Clause",
+        question: "The ceramic vessels ________ during the 1998 excavation of the submerged harbor provided decisive evidence of prehistoric maritime trade.",
+        options: [
+          "were recovered",
+          "recovered",
+          "recovering",
+          "which recovered"
+        ],
+        answer: 1,
+        explanation: "Klausa utama sudah memiliki kata kerja 'provided'. Oleh karena itu dibutuhkan reduced adjective clause bermakna pasif: dari 'which were recovered' diringkas menjadi 'recovered'."
+      },
+      {
+        id: "S3", section: "structure", type: "completion", category: "Appositive vs. Missing Verb",
+        question: "A prominent figure in nineteenth-century botany, ________ the first comprehensive catalog of alpine flora in the Rocky Mountains.",
+        options: [
+          "Alice Eastwood published",
+          "Alice Eastwood, who published",
+          "published by Alice Eastwood",
+          "Alice Eastwood publishing"
+        ],
+        answer: 0,
+        explanation: "Frasa di depan koma ('A prominent figure...') adalah appositive. Klausa utama wajib memiliki subjek dan kata kerja utama (finite verb): 'Alice Eastwood published'."
+      },
+      {
+        id: "S4", section: "structure", type: "completion", category: "Noun Clause",
+        question: "Astrophysicists are still debating ________ the newly detected radio bursts originate from magnetars within our own galaxy or from distant quasars.",
+        options: [
+          "that",
+          "what",
+          "whether",
+          "which"
+        ],
+        answer: 2,
+        explanation: "Keberadaan pasangan 'or' dalam klausa benda (objek dari 'debating') menandakan pilihan dua kemungkinan, sehingga konektor yang tepat adalah 'whether'."
+      },
+      {
+        id: "S5", section: "structure", type: "completion", category: "Inverted Conditional",
+        question: "________ the structural engineers overlooked the thermal expansion of the steel girders, the bridge deck would have buckled during the July heatwave.",
+        options: [
+          "If",
+          "Had",
+          "Were",
+          "Should"
+        ],
+        answer: 1,
+        explanation: "Klausa hasil 'would have buckled' menandakan Conditional Type 3. Tanpa 'if', bentuk inversinya dimulai dengan 'Had' + subjek 'the structural engineers' + V3 'overlooked'."
+      },
+      {
+        id: "S6", section: "structure", type: "completion", category: "Correlative Comparative",
+        question: "The deeper the ocean trench that researchers explore with unmanned submersibles, ________ the hydrostatic pressure exerted on the titanium hull.",
+        options: [
+          "the more intense",
+          "more intense than",
+          "the most intense",
+          "intense is the"
+        ],
+        answer: 0,
+        explanation: "Pola correlative/double comparative: 'The + comparative ..., the + comparative ...'. Jadi 'The deeper ..., the more intense ...'."
+      },
+      {
+        id: "S7", section: "structure", type: "completion", category: "Negative Inversion",
+        question: "Seldom ________ such an extraordinary degree of genetic uniformity across isolated island populations of amphibians.",
+        options: [
+          "biologists have documented",
+          "have biologists documented",
+          "did biologists documented",
+          "biologists documented"
+        ],
+        answer: 1,
+        explanation: "Adverbia negatif 'Seldom' di awal kalimat mengharuskan inversi: auxiliary 'have' + subjek 'biologists' + past participle 'documented'."
+      },
+      {
+        id: "S8", section: "structure", type: "completion", category: "Reduced Adverbial Clause",
+        question: "________ under sustained ultraviolet radiation for several hours, the polymer coating gradually loses its elasticity and begins to crack.",
+        options: [
+          "Exposing",
+          "When exposed",
+          "It is exposed",
+          "To expose"
+        ],
+        answer: 1,
+        explanation: "Subjek klausa utama adalah 'the polymer coating' yang dikenai tindakan (pasif). Bentuk reduksi klausa keterangan yang tepat adalah 'When exposed' (dari 'When it is exposed')."
+      },
+      {
+        id: "S9", section: "structure", type: "completion", category: "Long-Distance Subject-Verb Agreement",
+        question: "The accuracy of the satellite-based climate models used to forecast seasonal monsoons ________ heavily on the density of ground-level weather stations.",
+        options: [
+          "depend",
+          "depends",
+          "depending",
+          "to depend"
+        ],
+        answer: 1,
+        explanation: "Subjek inti adalah 'The accuracy' (tunggal), dipisahkan oleh frasa preposisi dan klausa panjang ('of the satellite-based climate models used to forecast seasonal monsoons'). Kata kerja wajib tunggal: 'depends'."
+      },
+      {
+        id: "S10", section: "structure", type: "completion", category: "Parallelism Across Clauses",
+        question: "The proposed municipal ordinance seeks both to curtail industrial runoff into the river estuary and ________ public access to the restored wetlands.",
+        options: [
+          "expanding",
+          "to expand",
+          "expansion of",
+          "it expands"
+        ],
+        answer: 1,
+        explanation: "Konjungsi korelatif 'both ... and ...' mewajibkan struktur paralel. Setelah 'both' adalah to-infinitive ('to curtail'), sehingga setelah 'and' harus 'to expand'."
+      },
+      {
+        id: "S11", section: "structure", type: "completion", category: "Not Only ... But Also Inversion",
+        question: "Not only ________ the efficiency of rural irrigation systems, but it also reduced soil salinization across three agricultural provinces.",
+        options: [
+          "the new canal improved",
+          "improved the new canal",
+          "did the new canal improve",
+          "the new canal did improve"
+        ],
+        answer: 2,
+        explanation: "Ketika 'Not only' mengawali kalimat, klausa pertamanya wajib diinversi: 'did' + subjek 'the new canal' + verb dasar 'improve'."
+      },
+      {
+        id: "S12", section: "structure", type: "completion", category: "Passive vs. Active Participle",
+        question: "Unlike terrestrial plants, aquatic kelp absorbs dissolved nutrients directly through blade-like fronds ________ in the surrounding current.",
+        options: [
+          "are swaying",
+          "swayed",
+          "swaying",
+          "which swayed"
+        ],
+        answer: 2,
+        explanation: "Kata kerja 'sway' dalam konteks bergoyang mengikuti arus bersifat aktif (intransitif), sehingga bentuk present participle yang tepat adalah 'swaying' (reduced dari 'which sway')."
+      },
+      {
+        id: "S13", section: "structure", type: "completion", category: "Concessive Connector",
+        question: "________ its remarkably low boiling point, liquid nitrogen is routinely employed in cryogenics to preserve delicate biological specimens.",
+        options: [
+          "Although",
+          "Because of",
+          "Despite that",
+          "Whereas"
+        ],
+        answer: 1,
+        explanation: "Diikuti oleh frasa kata benda ('its remarkably low boiling point'), bukan klausa lengkap, dan bermakna sebab-akibat. Oleh karena itu preposisi 'Because of' paling tepat."
+      },
+      {
+        id: "S14", section: "structure", type: "completion", category: "Place Expression Inversion",
+        question: "Beneath the weathered basalt strata of the canyon floor ________ a vast network of subterranean aquifers dating back to the Pleistocene.",
+        options: [
+          "lie",
+          "lies",
+          "lying",
+          "is lain"
+        ],
+        answer: 1,
+        explanation: "Keterangan tempat di awal kalimat memicu inversi penuh. Subjek sebenarnya adalah 'a vast network' (tunggal), sehingga kata kerjanya tunggal: 'lies'."
+      },
+      {
+        id: "S15", section: "structure", type: "completion", category: "Noun Clause Word Order",
+        question: "Historians continue to examine ________ early printing houses standardized regional dialects across Western Europe during the sixteenth century.",
+        options: [
+          "how did",
+          "the manner",
+          "how",
+          "what did"
+        ],
+        answer: 2,
+        explanation: "Di dalam noun clause sebagai objek dari 'examine', urutan kalimat harus berupa pernyataan (konektor + subjek + predikat): 'how early printing houses standardized...'."
+      },
+
+      // 16–40: Written Expression / Error Identification (High-Difficulty ETS Level 1)
+      {
+        id: "S16", section: "structure", type: "error", category: "Long-Distance Subject-Verb Agreement",
+        parts: [
+          { text: "The", plain: true },
+          { text: "consensus", plain: true },
+          { text: "among the marine biologists, oceanographers, and policy analysts", plain: true },
+          { text: "who", label: "A" },
+          { text: "attended the Geneva summit", plain: true },
+          { text: "indicate", label: "B" },
+          { text: "that immediate fishing quotas", plain: true },
+          { text: "are", label: "C" },
+          { text: "essential to", plain: true },
+          { text: "restore", label: "D" },
+          { text: "fish stocks.", plain: true }
+        ],
+        options: ["who", "indicate", "are", "restore"],
+        answer: 1,
+        explanation: "Subjek inti adalah 'The consensus' (tunggal), bukan kata-kata jamak di dalam frasa preposisi. Kata kerja 'indicate' seharusnya 'indicates'."
+      },
+      {
+        id: "S17", section: "structure", type: "error", category: "Subtle Word Form (economic/economical)",
+        parts: [
+          { text: "By adopting", label: "A" },
+          { text: "automated irrigation sensors, regional growers achieved", plain: true },
+          { text: "significant", label: "B" },
+          { text: "water savings and spurred", plain: true },
+          { text: "economical", label: "C" },
+          { text: "development throughout the", plain: true },
+          { text: "arid", label: "D" },
+          { text: "valley.", plain: true }
+        ],
+        options: ["By adopting", "significant", "economical", "arid"],
+        answer: 2,
+        explanation: "'Economical' berarti hemat/irit biaya. Untuk menyatakan pembangunan ekonomi, kata sifat yang benar adalah 'economic'."
+      },
+      {
+        id: "S18", section: "structure", type: "error", category: "Subtle Word Form (effect/affect)",
+        parts: [
+          { text: "Long-term exposure to low-level electromagnetic fields", plain: true },
+          { text: "does not", label: "A" },
+          { text: "appear to", plain: true },
+          { text: "effect", label: "B" },
+          { text: "the migratory navigation", plain: true },
+          { text: "of", label: "C" },
+          { text: "coastal seabirds", plain: true },
+          { text: "significantly.", label: "D" }
+        ],
+        options: ["does not", "effect", "of", "significantly."],
+        answer: 1,
+        explanation: "Setelah 'appear to' dibutuhkan kata kerja bermakna 'memengaruhi', yaitu 'affect'. 'Effect' umumnya berfungsi sebagai kata benda (dampak)."
+      },
+      {
+        id: "S19", section: "structure", type: "error", category: "Redundant Subject Pronoun",
+        parts: [
+          { text: "The", plain: true },
+          { text: "astronomer", label: "A" },
+          { text: "who first calculated the orbital eccentricity of Halley's Comet", plain: true },
+          { text: "he", label: "B" },
+          { text: "also published detailed", plain: true },
+          { text: "mortality", label: "C" },
+          { text: "tables for", plain: true },
+          { text: "insurance.", label: "D" }
+        ],
+        options: ["astronomer", "he", "mortality", "insurance."],
+        answer: 1,
+        explanation: "Redundant subject pronoun: subjek 'The astronomer' sudah hadir di awal kalimat sehingga kata ganti 'he' menjadi ganda dan harus dihapus."
+      },
+      {
+        id: "S20", section: "structure", type: "error", category: "Subtle Word Form (alike/like)",
+        parts: [
+          { text: "Alike", label: "A" },
+          { text: "most nocturnal mammals, the flying squirrel", plain: true },
+          { text: "possesses", label: "B" },
+          { text: "large eyes that maximize light gathering", plain: true },
+          { text: "during", label: "C" },
+          { text: "forest", plain: true },
+          { text: "foraging.", label: "D" }
+        ],
+        options: ["Alike", "possesses", "during", "foraging."],
+        answer: 0,
+        explanation: "'Alike' hanya dipakai sebagai predicate adjective (setelah linking verb) dan tidak boleh diikuti langsung oleh noun. Seharusnya preposisi 'Like'."
+      },
+      {
+        id: "S21", section: "structure", type: "error", category: "Subtle Word Form (another/other)",
+        parts: [
+          { text: "Whereas", label: "A" },
+          { text: "one isotope decays within minutes,", plain: true },
+          { text: "another", label: "B" },
+          { text: "radioactive elements in the same sample", plain: true },
+          { text: "remain", label: "C" },
+          { text: "stable for millions of", plain: true },
+          { text: "years.", label: "D" }
+        ],
+        options: ["Whereas", "another", "remain", "years."],
+        answer: 1,
+        explanation: "'Another' hanya digunakan untuk kata benda tunggal (singular countable noun). Karena 'elements' berbentuk jamak, seharusnya 'other'."
+      },
+      {
+        id: "S22", section: "structure", type: "error", category: "Preposition Pairing",
+        parts: [
+          { text: "The committee's final recommendation", plain: true },
+          { text: "is consistent", label: "A" },
+          { text: "to", label: "B" },
+          { text: "the environmental guidelines", plain: true },
+          { text: "established", label: "C" },
+          { text: "by the federal", plain: true },
+          { text: "agency.", label: "D" }
+        ],
+        options: ["is consistent", "to", "established", "agency."],
+        answer: 1,
+        explanation: "Pasangan preposisi yang tepat untuk kata sifat 'consistent' adalah 'with' (consistent with), bukan 'to'."
+      },
+      {
+        id: "S23", section: "structure", type: "error", category: "Parallelism",
+        parts: [
+          { text: "Modern cartographers rely on satellite altimetry", plain: true },
+          { text: "to map", label: "A" },
+          { text: "ocean ridges,", plain: true },
+          { text: "track", label: "B" },
+          { text: "glacial retreat, and", plain: true },
+          { text: "measuring", label: "C" },
+          { text: "subtle shifts in", plain: true },
+          { text: "sea level.", label: "D" }
+        ],
+        options: ["to map", "track", "measuring", "sea level."],
+        answer: 2,
+        explanation: "Agar paralel dengan '(to) map' dan 'track', bentuk yang benar adalah verb dasar 'measure', bukan gerund 'measuring'."
+      },
+      {
+        id: "S24", section: "structure", type: "error", category: "Passive vs. Active Participle",
+        parts: [
+          { text: "A", plain: true },
+          { text: "fossilized", label: "A" },
+          { text: "footprint", plain: true },
+          { text: "finding", label: "B" },
+          { text: "in volcanic ash in northern Tanzania", plain: true },
+          { text: "demonstrated", label: "C" },
+          { text: "that early hominids walked", plain: true },
+          { text: "upright.", label: "D" }
+        ],
+        options: ["fossilized", "finding", "demonstrated", "upright."],
+        answer: 1,
+        explanation: "Jejak kaki tidak 'menemukan', melainkan 'ditemukan'. Maka participle pasif yang benar adalah 'found', bukan 'finding'."
+      },
+      {
+        id: "S25", section: "structure", type: "error", category: "Correlative Conjunction",
+        parts: [
+          { text: "The", plain: true },
+          { text: "new", label: "A" },
+          { text: "diagnostic assay detects not only viral RNA", plain: true },
+          { text: "and", label: "B" },
+          { text: "also specific antibodies", plain: true },
+          { text: "produced", label: "C" },
+          { text: "during the early stage of", plain: true },
+          { text: "infection.", label: "D" }
+        ],
+        options: ["new", "and", "produced", "infection."],
+        answer: 1,
+        explanation: "Pasangan correlative conjunction 'not only' harus diikuti 'but also', bukan 'and also'."
+      },
+      {
+        id: "S26", section: "structure", type: "error", category: "Agreement (The number of)",
+        parts: [
+          { text: "The number", label: "A" },
+          { text: "of peer-reviewed studies examining microplastic accumulation in freshwater lakes", plain: true },
+          { text: "have risen", label: "B" },
+          { text: "sharply", label: "C" },
+          { text: "since", label: "D" },
+          { text: "2015.", plain: true }
+        ],
+        options: ["The number", "have risen", "sharply", "since"],
+        answer: 1,
+        explanation: "'The number of + plural noun' selalu diikuti kata kerja tunggal. Seharusnya 'has risen', bukan 'have risen'."
+      },
+      {
+        id: "S27", section: "structure", type: "error", category: "Word Form (Noun vs. Adjective)",
+        parts: [
+          { text: "Despite the", plain: true },
+          { text: "complex", label: "A" },
+          { text: "of the mathematical proof,", plain: true },
+          { text: "nearly all", label: "B" },
+          { text: "of the graduate students", plain: true },
+          { text: "successfully", label: "C" },
+          { text: "verified the", plain: true },
+          { text: "result.", label: "D" }
+        ],
+        options: ["complex", "nearly all", "successfully", "result."],
+        answer: 0,
+        explanation: "Setelah artikel 'the' dan sebelum preposisi 'of', dibutuhkan kata benda 'complexity', bukan kata sifat 'complex'."
+      },
+      {
+        id: "S28", section: "structure", type: "error", category: "Pronoun Agreement",
+        parts: [
+          { text: "Each", plain: true },
+          { text: "researcher assigned to the Antarctic expedition", plain: true },
+          { text: "must", label: "A" },
+          { text: "calibrate", plain: true },
+          { text: "their", label: "B" },
+          { text: "thermal instruments before", plain: true },
+          { text: "departing", label: "C" },
+          { text: "from the base", plain: true },
+          { text: "station.", label: "D" }
+        ],
+        options: ["must", "their", "departing", "station."],
+        answer: 1,
+        explanation: "Antecedent 'Each researcher' bersifat tunggal dalam standar tata bahasa formal TOEFL ITP, sehingga possessive pronoun seharusnya 'his or her', bukan 'their'."
+      },
+      {
+        id: "S29", section: "structure", type: "error", category: "Preposition Pairing",
+        parts: [
+          { text: "Urban planners", plain: true },
+          { text: "attribute", label: "A" },
+          { text: "the sharp decline in downtown congestion", plain: true },
+          { text: "with", label: "B" },
+          { text: "the expansion of dedicated", plain: true },
+          { text: "commuter", label: "C" },
+          { text: "rail", plain: true },
+          { text: "lines.", label: "D" }
+        ],
+        options: ["attribute", "with", "commuter", "lines."],
+        answer: 1,
+        explanation: "Kata kerja 'attribute' berpasangan dengan preposisi 'to' (attribute X to Y), bukan 'with'."
+      },
+      {
+        id: "S30", section: "structure", type: "error", category: "Noun Clause Word Order",
+        parts: [
+          { text: "Archaeologists remain uncertain", plain: true },
+          { text: "why did the inhabitants", label: "A" },
+          { text: "of the fortified hilltop settlement", plain: true },
+          { text: "abandon", label: "B" },
+          { text: "the site", plain: true },
+          { text: "so abruptly", label: "C" },
+          { text: "around 1200", plain: true },
+          { text: "B.C.E.", label: "D" }
+        ],
+        options: ["why did the inhabitants", "abandon", "so abruptly", "B.C.E."],
+        answer: 0,
+        explanation: "Di dalam noun clause, urutan kalimat tidak boleh berbentuk tanya. Seharusnya 'why the inhabitants ... abandoned'."
+      },
+      {
+        id: "S31", section: "structure", type: "error", category: "Quantity (Much vs. Many)",
+        parts: [
+          { text: "Too", plain: true },
+          { text: "much", label: "A" },
+          { text: "variables were altered simultaneously", plain: true },
+          { text: "during", label: "B" },
+          { text: "the initial trial,", plain: true },
+          { text: "rendering", label: "C" },
+          { text: "the statistical findings", plain: true },
+          { text: "inconclusive.", label: "D" }
+        ],
+        options: ["much", "during", "rendering", "inconclusive."],
+        answer: 0,
+        explanation: "'Variables' adalah plural countable noun sehingga harus memakai 'many', bukan 'much'."
+      },
+      {
+        id: "S32", section: "structure", type: "error", category: "Subjunctive / Causative",
+        parts: [
+          { text: "The federal regulatory board insisted that the manufacturer", plain: true },
+          { text: "recalls", label: "A" },
+          { text: "all defective batteries", plain: true },
+          { text: "immediately", label: "B" },
+          { text: "and issue", plain: true },
+          { text: "full refunds", label: "C" },
+          { text: "to affected", plain: true },
+          { text: "consumers.", label: "D" }
+        ],
+        options: ["recalls", "immediately", "full refunds", "consumers."],
+        answer: 0,
+        explanation: "Setelah kata kerja 'insist that', klausa berikutnya wajib menggunakan bare infinitive (subjunctive): 'recall', bukan 'recalls'."
+      },
+      {
+        id: "S33", section: "structure", type: "error", category: "Comparative / Superlative",
+        parts: [
+          { text: "Of the four tectonic boundaries examined in the seminar,", plain: true },
+          { text: "the subduction zone", plain: true },
+          { text: "produces", label: "A" },
+          { text: "the more", label: "B" },
+          { text: "violent", plain: true },
+          { text: "megathrust", label: "C" },
+          { text: "earthquakes on", plain: true },
+          { text: "record.", label: "D" }
+        ],
+        options: ["produces", "the more", "megathrust", "record."],
+        answer: 1,
+        explanation: "Karena membandingkan lebih dari dua hal ('Of the four...'), harus digunakan bentuk superlative 'the most', bukan comparative 'the more'."
+      },
+      {
+        id: "S34", section: "structure", type: "error", category: "Preposition Pairing",
+        parts: [
+          { text: "Many nineteenth-century naturalists", plain: true },
+          { text: "were capable", label: "A" },
+          { text: "to illustrate", label: "B" },
+          { text: "newly discovered flora", plain: true },
+          { text: "with", label: "C" },
+          { text: "remarkable", label: "D" },
+          { text: "anatomical precision.", plain: true }
+        ],
+        options: ["were capable", "to illustrate", "with", "remarkable"],
+        answer: 1,
+        explanation: "Kata sifat 'capable' selalu diikuti oleh preposisi 'of' + gerund ('capable of illustrating'), bukan to-infinitive."
+      },
+      {
+        id: "S35", section: "structure", type: "error", category: "Redundancy",
+        parts: [
+          { text: "After reviewing the preliminary survey,", plain: true },
+          { text: "the engineers", plain: true },
+          { text: "returned back", label: "A" },
+          { text: "to the limestone quarry", plain: true },
+          { text: "to collect", label: "B" },
+          { text: "additional", label: "C" },
+          { text: "core", label: "D" },
+          { text: "samples.", plain: true }
+        ],
+        options: ["returned back", "to collect", "additional", "core"],
+        answer: 0,
+        explanation: "Kata 'return' sudah bermakna 'kembali', sehingga menambahkan 'back' bersifat mubazir (redundant)."
+      },
+      {
+        id: "S36", section: "structure", type: "error", category: "Word Form (Adverb vs. Adjective)",
+        parts: [
+          { text: "The", plain: true },
+          { text: "newly", label: "A" },
+          { text: "synthesized alloy performed", plain: true },
+          { text: "remarkable", label: "B" },
+          { text: "well under both extreme cold", plain: true },
+          { text: "and", label: "C" },
+          { text: "high-velocity", label: "D" },
+          { text: "impact.", plain: true }
+        ],
+        options: ["newly", "remarkable", "and", "high-velocity"],
+        answer: 1,
+        explanation: "Untuk menerangkan adverb 'well', dibutuhkan adverb 'remarkably', bukan adjective 'remarkable'."
+      },
+      {
+        id: "S37", section: "structure", type: "error", category: "Relative Pronoun",
+        parts: [
+          { text: "The historian", plain: true },
+          { text: "whom", label: "A" },
+          { text: "authored the definitive biography of Abraham Lincoln", plain: true },
+          { text: "delivered", label: "B" },
+          { text: "the keynote address", plain: true },
+          { text: "at", label: "C" },
+          { text: "the national", label: "D" },
+          { text: "symposium.", plain: true }
+        ],
+        options: ["whom", "delivered", "at", "national"],
+        answer: 0,
+        explanation: "Di dalam klausa relatif, dibutuhkan subjek untuk kata kerja 'authored'. Oleh karena itu harus menggunakan 'who', bukan 'whom'."
+      },
+      {
+        id: "S38", section: "structure", type: "error", category: "Agreement (Neither...nor)",
+        parts: [
+          { text: "Neither the revised zoning map", plain: true },
+          { text: "nor", label: "A" },
+          { text: "the public transit projections", plain: true },
+          { text: "has been", label: "B" },
+          { text: "approved by the", plain: true },
+          { text: "city council", label: "C" },
+          { text: "as of", label: "D" },
+          { text: "Friday.", plain: true }
+        ],
+        options: ["nor", "has been", "city council", "as of"],
+        answer: 1,
+        explanation: "Dengan 'Neither ... nor ...', kata kerja mengikuti subjek terdekat. Subjek terdekat adalah 'the public transit projections' (jamak), sehingga harus 'have been'."
+      },
+      {
+        id: "S39", section: "structure", type: "error", category: "Double Comparative",
+        parts: [
+          { text: "Because of its denser atomic structure,", plain: true },
+          { text: "tungsten melts at", plain: true },
+          { text: "a much more higher", label: "A" },
+          { text: "temperature", plain: true },
+          { text: "than", label: "B" },
+          { text: "either copper", plain: true },
+          { text: "or", label: "C" },
+          { text: "pure", label: "D" },
+          { text: "iron.", plain: true }
+        ],
+        options: ["a much more higher", "than", "or", "pure"],
+        answer: 0,
+        explanation: "Double comparative tidak diperbolehkan. Seharusnya 'a much higher', tanpa kata 'more'."
+      },
+      {
+        id: "S40", section: "structure", type: "error", category: "Uncountable Noun",
+        parts: [
+          { text: "Advances in remote sensing technology", plain: true },
+          { text: "have provided", label: "A" },
+          { text: "hydrologists with invaluable", plain: true },
+          { text: "evidences", label: "B" },
+          { text: "concerning", label: "C" },
+          { text: "groundwater depletion across", plain: true },
+          { text: "semi-arid", label: "D" },
+          { text: "basins.", plain: true }
+        ],
+        options: ["have provided", "evidences", "concerning", "semi-arid"],
+        answer: 1,
+        explanation: "'Evidence' adalah uncountable noun dalam bahasa Inggris akademik standar sehingga tidak boleh diberi akhiran jamak '-s'."
+      }
+    ];
+
+    // Section 3: 20 FULL UNIQUE QUESTIONS (10 per passage)
+    const READING_QUESTIONS = [
+      // Passage 1 Questions (R1–R10)
+      {
+        id: "R1", section: "reading", passageId: "p1", category: "Main Idea",
+        question: "What is the main topic of the passage?",
+        options: [
+          "The role of sunlight in maintaining surface coral reefs.",
+          "The discovery of hydrothermal vent ecosystems powered by chemosynthesis.",
+          "Technical improvements made to the submersible Alvin in the 1970s.",
+          "How tectonic plates form volcanic islands in the Pacific Ocean."
+        ],
+        answer: 1,
+        explanation: "Seluruh wacana membahas penemuan ekosistem ventilasi hidrotermal di laut dalam yang ditenagai oleh kemosintesis, bukan fotosintesis."
+      },
+      {
+        id: "R2", section: "reading", passageId: "p1", category: "Vocabulary in Context",
+        question: "The word 'indispensable' in paragraph 1 is closest in meaning to:",
+        options: ["fragile", "essential", "temporary", "invisible"],
+        answer: 1,
+        explanation: "'Indispensable' berarti sangat penting atau tidak tergantikan, sehingga paling dekat maknanya dengan 'essential'."
+      },
+      {
+        id: "R3", section: "reading", passageId: "p1", category: "Factual Detail",
+        question: "According to paragraph 1, how did scientists before 1977 believe deep-sea organisms survived?",
+        options: [
+          "By converting volcanic heat into chemical energy.",
+          "By feeding on organic debris falling from upper ocean layers.",
+          "By migrating to the surface at night to absorb sunlight.",
+          "By harvesting minerals dissolved in seafloor basalt."
+        ],
+        answer: 1,
+        explanation: "Paragraf 1 menyebutkan makhluk di dataran abisal diyakini hanya bertahan hidup dari sisa organik ('marine snow') yang jatuh dari perairan permukaan."
+      },
+      {
+        id: "R4", section: "reading", passageId: "p1", category: "Vocabulary in Context",
+        question: "The word 'orthodoxy' in paragraph 2 is closest in meaning to:",
+        options: ["accepted belief", "ocean current", "mechanical failure", "ancient myth"],
+        answer: 0,
+        explanation: "'Orthodoxy' merujuk pada keyakinan atau teori ilmiah yang sudah mapan dan diterima secara luas sebelumnya ('accepted belief')."
+      },
+      {
+        id: "R5", section: "reading", passageId: "p1", category: "Factual Detail",
+        question: "Why does the superheated water emitted by hydrothermal vents NOT boil?",
+        options: [
+          "It contains high concentrations of salt.",
+          "It is cooled instantly by giant tube worms.",
+          "It is subjected to extreme hydrostatic pressure.",
+          "It flows too quickly through the basaltic crust."
+        ],
+        answer: 2,
+        explanation: "Paragraf 3 menyatakan bahwa tekanan hidrostatik yang sangat besar di kedalaman tersebut mencegah air super panas mendidih."
+      },
+      {
+        id: "R6", section: "reading", passageId: "p1", category: "Pronoun Reference",
+        question: "The word 'it' in paragraph 3 ('As the water surges upward, it dissolves metals...') refers to:",
+        options: ["the hydrostatic pressure", "the seawater", "the basaltic crust", "the chimney structure"],
+        answer: 1,
+        explanation: "Kata ganti 'it' merujuk langsung pada 'the water' (seawater) yang menyembur ke atas."
+      },
+      {
+        id: "R7", section: "reading", passageId: "p1", category: "Factual Detail",
+        question: "How are 'black smokers' formed?",
+        options: [
+          "By volcanic lava cooling rapidly into flat plateaus.",
+          "By tube worms secreting hard mineral shells.",
+          "By dissolved minerals precipitating when hot plumes meet cold seawater.",
+          "By compressed organic debris piling up over centuries."
+        ],
+        answer: 2,
+        explanation: "Ketika semburan air panas bermineral bertemu air laut dalam yang hampir beku, mineral terlarut langsung mengendap membentuk struktur cerobong ('black smokers')."
+      },
+      {
+        id: "R8", section: "reading", passageId: "p1", category: "Negative Detail",
+        question: "According to the passage, which of the following is NOT true about Riftia tube worms?",
+        options: [
+          "They live in clusters around hydrothermal vents.",
+          "They possess specialized organs containing bacteria.",
+          "They lack mouths and digestive tracts.",
+          "They rely directly on sunlight to synthesize food."
+        ],
+        answer: 3,
+        explanation: "Cacing tabung Riftia hidup di dasar laut gelap gulita dan bergantung pada bakteri kemosintesis simbiotik, bukan sinar matahari."
+      },
+      {
+        id: "R9", section: "reading", passageId: "p1", category: "Inference",
+        question: "What can be inferred about Europa and Enceladus from paragraph 4?",
+        options: [
+          "They receive more sunlight than Earth's oceans.",
+          "They may harbor subsurface liquid oceans with thermal activity.",
+          "They have already been visited by the submersible Alvin.",
+          "They are covered entirely by thick layers of hydrogen sulfide gas."
+        ],
+        answer: 1,
+        explanation: "Karena ahli astrobiologi berspekulasi kehidupan serupa bisa ada di bawah kerak es Europa dan Enceladus, tersirat bahwa keduanya mungkin memiliki lautan bawah permukaan dengan aktivitas termal/kimia."
+      },
+      {
+        id: "R10", section: "reading", passageId: "p1", category: "Author's Purpose",
+        question: "What is the author's primary purpose in writing the passage?",
+        options: [
+          "To criticize marine biologists for ignoring deep-sea research.",
+          "To explain how hydrothermal vents challenged assumptions about life.",
+          "To argue that space exploration is more urgent than oceanography.",
+          "To compare the geological age of Earth and Europa."
+        ],
+        answer: 1,
+        explanation: "Tujuan utama penulis adalah menjelaskan bagaimana penemuan ventilasi hidrotermal membalikkan asumsi lama bahwa semua kehidupan bergantung pada sinar matahari."
+      },
+
+      // Passage 2 Questions (R11–R20)
+      {
+        id: "R11", section: "reading", passageId: "p2", category: "Main Idea",
+        question: "Which of the following best summarizes the passage?",
+        options: [
+          "The technical difficulties of building stone locks in the eighteenth century.",
+          "The construction of the Erie Canal and its transformative economic and social impact.",
+          "The reasons why New England farmers abandoned agriculture for railroads.",
+          "A biography of New York Governor DeWitt Clinton's political career."
+        ],
+        answer: 1,
+        explanation: "Wacana membahas pembangunan Kanal Erie serta dampaknya yang luas terhadap ekonomi, kota, dan masyarakat Amerika."
+      },
+      {
+        id: "R12", section: "reading", passageId: "p2", category: "Vocabulary in Context",
+        question: "The word 'prohibitively' in paragraph 1 is closest in meaning to:",
+        options: ["modestly", "excessively", "briefly", "accidentally"],
+        answer: 1,
+        explanation: "'Prohibitively expensive' berarti sangat mahal hingga hampir tidak terjangkau ('excessively')."
+      },
+      {
+        id: "R13", section: "reading", passageId: "p2", category: "Factual Detail",
+        question: "Why did critics refer to the Erie Canal as 'Clinton's Folly'?",
+        options: [
+          "They believed the canal project was overly ambitious and risky.",
+          "They wanted the canal to terminate in Boston instead of Buffalo.",
+          "They objected to using European engineers.",
+          "They preferred investing in passenger packet boats."
+        ],
+        answer: 0,
+        explanation: "Istilah 'Folly' (kebodohan) menunjukkan para pengkritik menganggap proyek ambisius DeWitt Clinton itu terlalu berisiko dan tidak realistis."
+      },
+      {
+        id: "R14", section: "reading", passageId: "p2", category: "Factual Detail",
+        question: "How did the canal overcome an elevation change of nearly 570 feet?",
+        options: [
+          "By blasting a continuous level tunnel through the Appalachians.",
+          "By using steam-powered cranes to lift boats overland.",
+          "By constructing a system of 83 stone locks.",
+          "By diverting water exclusively from the Atlantic Ocean."
+        ],
+        answer: 2,
+        explanation: "Paragraf 2 menyebutkan bahwa perubahan elevasi 570 kaki diatasi melalui rangkaian 83 pintu air batu (83 stone locks)."
+      },
+      {
+        id: "R15", section: "reading", passageId: "p2", category: "Factual Detail",
+        question: "According to paragraph 2, approximately how much did freight charges drop after the canal opened?",
+        options: [
+          "From $100 per ton to roughly $10 per ton.",
+          "From $83 per ton to roughly $50 per ton.",
+          "From $570 per ton to roughly $100 per ton.",
+          "They remained unchanged until railroads arrived."
+        ],
+        answer: 0,
+        explanation: "Teks menyebutkan secara eksplisit bahwa biaya angkut turun dari $100 per ton menjadi sekitar $10 per ton."
+      },
+      {
+        id: "R16", section: "reading", passageId: "p2", category: "Pronoun Reference",
+        question: "The word 'their' in paragraph 3 ('accelerating their transition toward dairy production...') refers to:",
+        options: ["Rochester and Syracuse", "Midwestern wheat", "New England grain farmers", "financial capitals"],
+        answer: 2,
+        explanation: "'Their' merujuk pada 'New England grain farmers' yang beralih ke produksi susu dan buruh pabrik."
+      },
+      {
+        id: "R17", section: "reading", passageId: "p2", category: "Factual Detail",
+        question: "What effect did cheap Midwestern wheat have on New England?",
+        options: [
+          "It caused Boston to overtake New York City in trade.",
+          "It lowered grain prices and shifted local farmers to other livelihoods.",
+          "It halted westward migration permanently.",
+          "It forced New York to close several stone locks."
+        ],
+        answer: 1,
+        explanation: "Gandum murah dari Midwest menekan harga gandum New England dan mempercepat peralihan petani ke sektor susu dan pabrik."
+      },
+      {
+        id: "R18", section: "reading", passageId: "p2", category: "Vocabulary in Context",
+        question: "The word 'catalyzed' in paragraph 4 is closest in meaning to:",
+        options: ["prevented", "triggered", "measured", "delayed"],
+        answer: 1,
+        explanation: "'Catalyzed' berarti memicu atau mempercepat terjadinya suatu perubahan ('triggered')."
+      },
+      {
+        id: "R19", section: "reading", passageId: "p2", category: "Negative Detail",
+        question: "Which of the following is NOT mentioned as a consequence of the Erie Canal?",
+        options: [
+          "The rapid expansion of cities like Rochester and Utica.",
+          "Increased westward settlement into Ohio and Illinois.",
+          "The spread of social reform movements in western New York.",
+          "The immediate bankruptcy of New York City banks."
+        ],
+        answer: 3,
+        explanation: "New York City justru berkembang menjadi ibu kota komersial dan finansial utama, bukan bangkrut."
+      },
+      {
+        id: "R20", section: "reading", passageId: "p2", category: "Inference",
+        question: "What can be inferred about railroads from the last sentence of the passage?",
+        options: [
+          "They eventually became a more dominant transportation mode than canals.",
+          "They were completed before the Erie Canal opened in 1825.",
+          "They failed to connect the Northeast with the Midwest.",
+          "They were funded solely by European governments."
+        ],
+        answer: 0,
+        explanation: "Kalimat 'Although railroads eventually eclipsed canals by the mid-nineteenth century' menyiratkan bahwa kereta api akhirnya melampaui peran kanal sebagai moda transportasi utama."
+      }
+    ];
+
+    const SECTIONS_META = {
+      listening: { name: "Section 1: Listening Comprehension", duration: 35 * 60, questions: LISTENING_QUESTIONS },
+      structure: { name: "Section 2: Structure & Written Expression", duration: 25 * 60, questions: STRUCTURE_QUESTIONS },
+      reading: { name: "Section 3: Reading Comprehension", duration: 55 * 60, questions: READING_QUESTIONS }
+    };
+
+    const STORAGE_KEY = "toefl_itp_sim_state_v1";
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      mode: "full",           // 'full' | 'listening' | 'structure' | 'reading'
+      activeSections: [],     // ['listening', 'structure', 'reading']
+      sectionIndex: 0,
+      qIndex: 0,
+      answers: {},            // { [questionId]: optionIndex }
+      timeLeft: 0,
+      finished: false,
+      transcriptVisible: {},  // { [questionId]: bool }
+      strictListening: false, // Mode Ketat: 1x auto-play, no replay/pause, no transcript, 12s pause
+      playedOnce: {},         // { [questionId]: bool }
+      ttsVoiceName: "",       // Preferred English Web Speech API voice
+      ttsRate: 1.0,           // Speech rate: 0.85 | 1.0 | 1.15
+      shuffleOptions: true,   // Fisher-Yates option shuffle (excludes Section 2 Part B)
+      optionOrders: {},       // { [questionId]: [origIdx0, origIdx1, origIdx2, origIdx3] }
+      muted: false            // Timer warning beep mute toggle
+    };
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getDisplayQuestion(q) {
+      if (!q || q.type === "error") return q;
+      const order = state.optionOrders && state.optionOrders[q.id];
+      if (!order || order.length !== q.options.length) return q;
+      return {
+        ...q,
+        options: order.map((origIdx) => q.options[origIdx]),
+        answer: order.indexOf(q.answer)
+      };
+    }
+
+    let timerInterval = null;
+    let strictCountdownInterval = null;
+    let timerToastTimeout = null;
+    let audioCtx = null;
+    let availableVoices = [];
+    let currentUtterance = null;
+    let reviewFilter = "all";
+    let lastReportSummary = null;
+
+    // DOM References
+    const viewDashboard = document.getElementById("viewDashboard");
+    const viewExam = document.getElementById("viewExam");
+    const viewResults = document.getElementById("viewResults");
+    const btnHomeTop = document.getElementById("btnHomeTop");
+    const resumeBanner = document.getElementById("resumeBanner");
+    const resumeBannerDetail = document.getElementById("resumeBannerDetail");
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      availableVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (availableVoices.length === 0) availableVoices = voices;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function showModal(title, message, onConfirm, confirmText = "Ya, Lanjutkan") {
+      const modal = document.getElementById("customModal");
+      const titleEl = document.getElementById("modalTitle");
+      const msgEl = document.getElementById("modalMessage");
+      const btnCancel = document.getElementById("modalCancel");
+      const btnConfirm = document.getElementById("modalConfirm");
+      if (!modal || !titleEl || !msgEl || !btnCancel || !btnConfirm) {
+        if (typeof onConfirm === "function") onConfirm();
+        return;
+      }
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      btnConfirm.textContent = confirmText;
+      modal.classList.remove("hidden");
+
+      const close = () => modal.classList.add("hidden");
+      btnCancel.onclick = close;
+      btnConfirm.onclick = () => {
+        close();
+        if (typeof onConfirm === "function") onConfirm();
+      };
+    }
+
+    function playTimerBeep(type) {
+      if (state.muted) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const beep = (freq, startOffset, duration) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startOffset);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + startOffset);
+          osc.stop(audioCtx.currentTime + startOffset + duration + 0.02);
+        };
+
+        if (type === "5m") {
+          beep(660, 0, 0.22);
+        } else if (type === "1m") {
+          beep(880, 0, 0.16);
+          beep(880, 0.22, 0.22);
+        }
+      } catch (e) {
+        // Ignore Web Audio API restrictions
+      }
+    }
+
+    function showTimerToast(message, variant) {
+      const toast = document.getElementById("timerToast");
+      const text = document.getElementById("timerToastText");
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.className = `timer-toast ${variant}`;
+      if (timerToastTimeout) clearTimeout(timerToastTimeout);
+      timerToastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, variant === "red" ? 10000 : 7000);
+    }
+
+    function updateMuteButtonUI() {
+      const btn = document.getElementById("btnToggleMute");
+      if (!btn) return;
+      btn.textContent = state.muted ? "🔕" : "🔔";
+      btn.classList.toggle("muted", !!state.muted);
+      btn.title = state.muted ? "Bunyi peringatan dibisukan (klik untuk aktifkan)" : "Bunyi peringatan aktif (klik untuk bisukan)";
+    }
+
+    function formatPassageWithLineNumbers(paragraphs) {
+      let lineNum = 0;
+      const rows = [];
+      const maxCharsPerLine = 66;
+
+      paragraphs.forEach((rawP, pIdx) => {
+        const cleanText = rawP.replace(/<span class="line-tag">.*?<\/span>\s*/g, "").replace(/<[^>]+>/g, "").trim();
+        const words = cleanText.split(/\s+/).filter(Boolean);
+        let currentLine = "";
+
+        const pushLine = (text, isFirstOfPara) => {
+          lineNum++;
+          const showNum = lineNum % 5 === 0 ? String(lineNum) : "";
+          const gapCls = isFirstOfPara && pIdx > 0 ? " para-gap" : "";
+          rows.push(`
+            <div class="passage-line-row${gapCls}">
+              <span class="line-gutter">${showNum}</span>
+              <span class="line-content">${text}</span>
+            </div>
+          `);
+        };
+
+        let firstLine = true;
+        words.forEach((word) => {
+          if (currentLine.length === 0) {
+            currentLine = word;
+          } else if (currentLine.length + 1 + word.length <= maxCharsPerLine) {
+            currentLine += " " + word;
+          } else {
+            pushLine(currentLine, firstLine);
+            firstLine = false;
+            currentLine = word;
+          }
+        });
+        if (currentLine.length > 0) {
+          pushLine(currentLine, firstLine);
+        }
+      });
+
+      return `<div class="passage-text-numbered">${rows.join("")}</div>`;
+    }
+
+    function startTimer() {
+      return `<div class="passage-scroll-wrap"><div class="passage-text-numbered">${rows.join("")}</div></div>`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      updateMuteButtonUI();
+      timerInterval = setInterval(() => {
+        state.timeLeft--;
+        if (state.timeLeft === 300) {
+          playTimerBeep("5m");
+          showTimerToast("⏰ Waktu tersisa 5 menit! Segera periksa jawaban yang belum terisi.", "amber");
+        } else if (state.timeLeft === 60) {
+          playTimerBeep("1m");
+          showTimerToast("⚠️ Waktu tersisa 1 menit! Segera selesaikan bagian ini.", "red");
+        }
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          updateTimerDisplay();
+          clearInterval(timerInterval);
+          advanceSectionOrFinish();
+          return;
+        }
+        updateTimerDisplay();
+        if (state.timeLeft % 5 === 0) saveState();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("examTimer");
+      if (!el) return;
+      el.textContent = formatTime(state.timeLeft);
+      el.classList.remove("urgent", "warning-5m", "warning-1m");
+      if (state.timeLeft <= 60) el.classList.add("warning-1m");
+      else if (state.timeLeft <= 300) el.classList.add("warning-5m");
+    }
+
+    function pickVoiceForSpeaker(speakerLabel) {
+      if (availableVoices.length === 0) return null;
+      if (state.ttsVoiceName) {
+        const manualVoice = availableVoices.find((v) => v.name === state.ttsVoiceName);
+        if (manualVoice) return manualVoice;
+      }
+      const lower = speakerLabel.toLowerCase();
+      const scoreVoice = (v, preferFemale) => {
+        let s = 0;
+        if (/natural|neural|online/i.test(v.name)) s += 50;
+        if (/en-US/i.test(v.lang)) s += 20;
+        else if (/en-GB|en-AU|en-CA/i.test(v.lang)) s += 10;
+        if (preferFemale && /aria|jenny|samantha|zira|victoria|karen|fiona|google us english|female/i.test(v.name)) s += 30;
+        if (!preferFemale && /guy|daniel|david|mark|alex|google uk english male|male/i.test(v.name)) s += 30;
+        return s;
+      };
+      const preferFemale = lower.includes("woman") || lower.includes("female");
+      const sorted = availableVoices.slice().sort((a, b) => scoreVoice(b, preferFemale) - scoreVoice(a, preferFemale));
+      return sorted[0] || availableVoices[0];
+    }
+
+    function clearStrictCountdown() {
+      if (strictCountdownInterval) {
+        clearInterval(strictCountdownInterval);
+        strictCountdownInterval = null;
+      }
+    }
+
+    function playScriptWithVoices(script, onStart, onEnd, onError) {
+      if (!("speechSynthesis" in window)) {
+        if (onError) onError();
+        return;
+      }
+      stopSpeech();
+      const lines = script.split("\n").map((l) => l.trim()).filter(Boolean);
+      let lineIdx = 0;
+      let pauseTimer = null;
+
+      if (onStart) onStart();
+
+      const speakNextLine = () => {
+        if (lineIdx >= lines.length) {
+          currentUtterance = null;
+          if (onEnd) onEnd();
+          return;
+        }
+        const rawLine = lines[lineIdx++];
+        let speaker = "Narrator";
+        let text = rawLine;
+        const match = rawLine.match(/^(Woman|Man|Professor|Narrator):\s*(.+)$/i);
+        if (match) {
+          speaker = match[1];
+          text = match[2];
+        }
+        // Subtle sentence spacing for more natural pacing in Part C lectures
+        if (speaker.toLowerCase() === "professor") {
+          text = text.replace(/\.\s+/g, ".  ");
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = Number(state.ttsRate) || 1.0;
+        const chosenVoice = pickVoiceForSpeaker(speaker);
+        if (chosenVoice) utter.voice = chosenVoice;
+        if (speaker.toLowerCase() === "woman") utter.pitch = 1.08;
+        else if (speaker.toLowerCase() === "man") utter.pitch = 0.92;
+        else utter.pitch = 1.0;
+
+        utter.onend = () => {
+          // 450ms natural micro-pause between speaker turns
+          pauseTimer = setTimeout(() => speakNextLine(), 450);
+        };
+        utter.onerror = () => {
+          if (pauseTimer) clearTimeout(pauseTimer);
+          currentUtterance = null;
+          if (onError) onError();
+        };
+        currentUtterance = utter;
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakNextLine();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      currentUtterance = null;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // =========================================================================
+    // INIT & DASHBOARD
+    // =========================================================================
+    function checkSavedSession() {
+      const saved = loadState();
+      if (saved && !saved.finished && saved.activeSections && saved.activeSections.length > 0) {
+        const secKey = saved.activeSections[saved.sectionIndex] || saved.activeSections[0];
+        const secName = SECTIONS_META[secKey].name;
+        const answeredCount = Object.keys(saved.answers || {}).length;
+        resumeBannerDetail.textContent = `${secName} • Soal ${saved.qIndex + 1} • ${answeredCount} terjawab • Sisa waktu ${formatTime(saved.timeLeft)}`;
+        resumeBanner.classList.remove("hidden");
+      } else {
+        resumeBanner.classList.add("hidden");
+      }
+    }
+
+    function startNewTest(mode) {
+      stopSpeech();
+      clearInterval(timerInterval);
+      const activeSections = mode === "full" ? ["listening", "structure", "reading"] : [mode];
+      const shuffleOptions = true;
+      const optionOrders = {};
+      activeSections.forEach((secKey) => {
+        SECTIONS_META[secKey].questions.forEach((q) => {
+          if (q.type !== "error") {
+            optionOrders[q.id] = fisherYatesShuffle([0, 1, 2, 3]);
+          }
+        });
+      });
+      state = {
+        mode,
+        activeSections,
+        sectionIndex: 0,
+        qIndex: 0,
+        answers: {},
+        timeLeft: SECTIONS_META[activeSections[0]].duration,
+        finished: false,
+        transcriptVisible: {},
+        strictListening: false,
+        playedOnce: {},
+        shuffleOptions,
+        optionOrders
+      };
+      saveState();
+      enterExamView();
+    }
+
+    function resumeSavedTest() {
+      const saved = loadState();
+      if (!saved) return;
+      state = saved;
+      enterExamView();
+    }
+
+    function showView(view) {
+      viewDashboard.classList.add("hidden");
+      viewExam.classList.add("hidden");
+      viewResults.classList.add("hidden");
+      btnHomeTop.classList.add("hidden");
+
+      if (view === "dashboard") {
+        viewDashboard.classList.remove("hidden");
+        checkSavedSession();
+      } else if (view === "exam") {
+        viewExam.classList.remove("hidden");
+        btnHomeTop.classList.remove("hidden");
+      } else if (view === "results") {
+        viewResults.classList.remove("hidden");
+        btnHomeTop.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // EXAM ENGINE
+    // =========================================================================
+    function getCurrentSectionKey() {
+      return state.activeSections[state.sectionIndex];
+    }
+
+    function getCurrentQuestions() {
+      return SECTIONS_META[getCurrentSectionKey()].questions;
+    }
+
+    function enterExamView() {
+      showView("exam");
+      renderExam();
+      startTimer();
+    }
+
+    function renderExam() {
+      stopSpeech();
+      clearStrictCountdown();
+      const secKey = getCurrentSectionKey();
+      const secMeta = SECTIONS_META[secKey];
+      const questions = secMeta.questions;
+      const q = getDisplayQuestion(questions[state.qIndex]);
+
+      // Top bar
+      document.getElementById("examSectionName").textContent = secMeta.name;
+      const answeredInSec = questions.filter((item) => state.answers[item.id] !== undefined).length;
+      document.getElementById("examProgressText").textContent =
+        `Terjawab: ${answeredInSec} / ${questions.length} • Sisa: ${questions.length - answeredInSec}`;
+      document.getElementById("navCounterBadge").textContent = `${answeredInSec}/${questions.length}`;
+
+      const submitBtn = document.getElementById("btnSubmitSection");
+      submitBtn.textContent =
+        state.sectionIndex < state.activeSections.length - 1
+          ? "Lanjut Section Berikutnya"
+          : "Selesai & Lihat Skor";
+
+      // Prev / Next state
+      document.getElementById("btnPrevQ").disabled = state.qIndex === 0;
+      document.getElementById("btnNextQ").disabled = state.qIndex === questions.length - 1;
+
+      // Render Question Body
+      const container = document.getElementById("questionContainer");
+      const letters = ["A", "B", "C", "D"];
+      const selectedIdx = state.answers[q.id];
+
+      const optionsHtml = q.options
+        .map((opt, idx) => {
+          const sel = selectedIdx === idx ? "selected" : "";
+          return `
+            <button class="option-btn ${sel}" data-opt="${idx}">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      let questionHtml = "";
+
+      if (secKey === "reading") {
+        const passage = PASSAGES[q.passageId];
+        const pHtml = formatPassageWithLineNumbers(passage.paragraphs);
+        questionHtml = `
+          <div class="reading-split">
+            <div class="passage-pane">
+              <div class="passage-title">${passage.title}</div>
+              <div class="passage-text">${pHtml}</div>
+            </div>
+            <div class="question-pane">
+              <div class="q-header">
+                <span class="q-number-badge">Soal ${state.qIndex + 1} dari ${questions.length}</span>
+                <span class="q-category-tag">${q.category}</span>
+              </div>
+              <div class="q-stem">${q.question}</div>
+              <div class="options-list">${optionsHtml}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Listening or Structure
+        let audioHtml = "";
+        if (secKey === "listening") {
+          const isStrict = !!state.strictListening;
+          const alreadyPlayed = !!state.playedOnce[q.id];
+          const showScript = !isStrict && !!state.transcriptVisible[q.id];
+          const voiceOptionsHtml = [
+            `<option value="">Otomatis (Sesuai Pembicara)</option>`,
+            ...availableVoices.map(
+              (v) => `<option value="${v.name}" ${state.ttsVoiceName === v.name ? "selected" : ""}>${v.name} (${v.lang})</option>`
+            )
+          ].join("");
+          audioHtml = `
+            <div class="audio-box">
+              <div class="strict-mode-bar">
+                <label class="strict-mode-toggle">
+                  <input type="checkbox" id="chkStrictMode" ${isStrict ? "checked" : ""} />
+                  Mode Ketat (Real Exam): Auto-play 1×, tanpa replay/jeda/transkrip, jeda 12 detik
+                </label>
+                <span id="strictCountdown" class="strict-countdown hidden">12s</span>
+              </div>
+              <div class="audio-controls">
+                <button id="btnPlayAudio" class="btn btn-primary btn-sm" ${isStrict && alreadyPlayed ? "disabled" : ""}>
+                  ${isStrict && alreadyPlayed ? "Audio Sudah Diputar" : "▶ Putar Audio"}
+                </button>
+                <button id="btnPauseAudio" class="btn btn-outline btn-sm" ${isStrict ? "disabled" : ""}>⏸ Jeda</button>
+                <button id="btnStopAudio" class="btn btn-outline btn-sm" ${isStrict ? "disabled" : ""}>■ Stop</button>
+                <button id="btnToggleScript" class="btn btn-outline btn-sm" ${isStrict ? "disabled" : ""}>
+                  ${isStrict ? "Transkrip Terkunci" : (showScript ? "Sembunyikan Transkrip" : "Lihat Transkrip")}
+                </button>
+                <span id="audioStatus" class="audio-status">${isStrict && alreadyPlayed ? "Sudah diputar (Mode Ketat)" : "Web Speech API"}</span>
+              </div>
+              <div class="tts-settings-bar">
+                <label>Suara:
+                  <select id="selTtsVoice" class="tts-select">${voiceOptionsHtml}</select>
+                </label>
+                <label>Kecepatan:
+                  <select id="selTtsRate" class="tts-select">
+                    <option value="0.85" ${Number(state.ttsRate) === 0.85 ? "selected" : ""}>0.85x (Lambat)</option>
+                    <option value="1" ${Number(state.ttsRate) === 1.0 || !state.ttsRate ? "selected" : ""}>1.0x (Normal)</option>
+                    <option value="1.15" ${Number(state.ttsRate) === 1.15 ? "selected" : ""}>1.15x (Cepat)</option>
+                  </select>
+                </label>
+              </div>
+              <div id="transcriptBox" class="transcript-box ${showScript ? "" : "hidden"}">${q.script}</div>
+            </div>
+          `;
+        }
+
+        let stemHtml = "";
+        if (q.type === "error") {
+          const partsHtml = q.parts
+            .map((part) => {
+              if (part.plain) return ` ${part.text} `;
+              const partIdx = letters.indexOf(part.label);
+              const isSel = selectedIdx === partIdx ? "selected" : "";
+              return `<span class="error-part ${isSel}" data-opt="${partIdx}" title="Pilih [${part.label}]">${part.text}<sup>[${part.label}]</sup></span>`;
+            })
+            .join("");
+          stemHtml = `
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">
+              Pilih satu bagian yang <strong>digaris bawah</strong> yang harus diperbaiki agar kalimat menjadi benar:
+            </div>
+            <div class="q-stem">${partsHtml}</div>
+          `;
+        } else {
+          stemHtml = `<div class="q-stem">${q.question}</div>`;
+        }
+
+        questionHtml = `
+          <div class="question-pane">
+            <div class="q-header">
+              <span class="q-number-badge">Soal ${state.qIndex + 1} dari ${questions.length}</span>
+              <span class="q-category-tag">${q.part ? q.part + " • " : ""}${q.category}</span>
+            </div>
+            ${audioHtml}
+            ${stemHtml}
+            <div class="options-list">${optionsHtml}</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = questionHtml;
+
+      // Bind Option Clicks & Error Part Clicks
+      container.querySelectorAll("[data-opt]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.getAttribute("data-opt"));
+          selectAnswer(q.id, idx);
+        });
+      });
+
+      // Bind Audio TTS Controls
+      if (secKey === "listening") {
+        const statusEl = document.getElementById("audioStatus");
+        const countdownEl = document.getElementById("strictCountdown");
+        const chkStrict = document.getElementById("chkStrictMode");
+        const btnPlay = document.getElementById("btnPlayAudio");
+
+        const startStrictPause = () => {
+          if (!state.strictListening) return;
+          const qs = getCurrentQuestions();
+          if (state.qIndex >= qs.length - 1) return;
+          let remain = 12;
+          countdownEl.textContent = `Jeda: ${remain}s`;
+          countdownEl.classList.remove("hidden");
+          statusEl.textContent = "Lanjut otomatis setelah jeda...";
+          clearStrictCountdown();
+          strictCountdownInterval = setInterval(() => {
+            remain--;
+            if (remain <= 0) {
+              clearStrictCountdown();
+              countdownEl.classList.add("hidden");
+              if (state.qIndex < qs.length - 1) {
+                state.qIndex++;
+                saveState();
+                renderExam();
+              }
+            } else {
+              countdownEl.textContent = `Jeda: ${remain}s`;
+            }
+          }, 1000);
+        };
+
+        const triggerPlay = () => {
+          if (state.strictListening && state.playedOnce[q.id]) {
+            statusEl.textContent = "Sudah diputar (Mode Ketat)";
+            return;
+          }
+          if (!("speechSynthesis" in window)) {
+            statusEl.textContent = "Browser tidak mendukung TTS.";
+            return;
+          }
+          if (state.strictListening) {
+            state.playedOnce[q.id] = true;
+            btnPlay.disabled = true;
+            btnPlay.textContent = "Audio Sudah Diputar";
+            saveState();
+          }
+          playScriptWithVoices(
+            q.script,
+            () => { statusEl.textContent = "Memutar audio..."; },
+            () => {
+              statusEl.textContent = "Selesai diputar";
+              startStrictPause();
+            },
+            () => { statusEl.textContent = "Audio gagal diputar"; }
+          );
+        };
+
+        chkStrict.onchange = () => {
+          state.strictListening = chkStrict.checked;
+          clearStrictCountdown();
+          saveState();
+          renderExam();
+        };
+
+        btnPlay.onclick = triggerPlay;
+        document.getElementById("btnPauseAudio").onclick = () => {
+          if (state.strictListening) return;
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.pause();
+            statusEl.textContent = "Dijeda";
+          }
+        };
+        document.getElementById("btnStopAudio").onclick = () => {
+          if (state.strictListening) return;
+          stopSpeech();
+          statusEl.textContent = "Dihentikan";
+        };
+        document.getElementById("btnToggleScript").onclick = () => {
+          if (state.strictListening) return;
+          state.transcriptVisible[q.id] = !state.transcriptVisible[q.id];
+          saveState();
+          renderExam();
+        };
+
+        const selVoice = document.getElementById("selTtsVoice");
+        const selRate = document.getElementById("selTtsRate");
+        if (selVoice) {
+          selVoice.onchange = () => {
+            state.ttsVoiceName = selVoice.value;
+            saveState();
+          };
+        }
+        if (selRate) {
+          selRate.onchange = () => {
+            state.ttsRate = Number(selRate.value);
+            saveState();
+          };
+        }
+      }
+
+      // Render Right Navigator Grid
+      const navGrid = document.getElementById("navGrid");
+      navGrid.innerHTML = questions
+        .map((item, i) => {
+          let cls = "nav-num";
+          if (i === state.qIndex) cls += " current";
+          else if (state.answers[item.id] !== undefined) cls += " answered";
+          return `<button class="${cls}" data-nav="${i}">${i + 1}</button>`;
+        })
+        .join("");
+
+      navGrid.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.qIndex = Number(btn.getAttribute("data-nav"));
+          saveState();
+          renderExam();
+          document.getElementById("navSidebar").classList.remove("open");
+        });
+      });
+    }
+
+    function selectAnswer(questionId, optIdx) {
+      state.answers[questionId] = optIdx;
+      saveState();
+      renderExam();
+    }
+
+    function advanceSectionOrFinish() {
+      stopSpeech();
+      clearInterval(timerInterval);
+      if (state.sectionIndex < state.activeSections.length - 1) {
+        state.sectionIndex++;
+        state.qIndex = 0;
+        state.timeLeft = SECTIONS_META[getCurrentSectionKey()].duration;
+        saveState();
+        enterExamView();
+      } else {
+        state.finished = true;
+        saveState();
+        renderResults();
+        showView("results");
+      }
+    }
+
+    // =========================================================================
+    // SCORE CONVERSION (TOEFL ITP 31–68 / 31–67 / 310–677)
+    // =========================================================================
+    function convertSectionScore(raw, total, minScore, maxScore) {
+      if (total === 0) return minScore;
+      const ratio = raw / total;
+      // Non-linear-like authentic scaling curve approximation
+      const scaled = Math.round(minScore + ratio * (maxScore - minScore));
+      return Math.max(minScore, Math.min(maxScore, scaled));
+    }
+
+    function getCefrLevel(totalScaled) {
+      if (totalScaled >= 627) return "CEFR C1 — Proficient User";
+      if (totalScaled >= 543) return "CEFR B2 — Independent User (Upper)";
+      if (totalScaled >= 460) return "CEFR B1 — Independent User (Threshold)";
+      return "CEFR A2 — Basic User";
+    }
+
+    function renderResults() {
+      const sectionResults = [];
+      let allQuestions = [];
+      const catStats = {};
+
+      state.activeSections.forEach((secKey) => {
+        const qs = SECTIONS_META[secKey].questions;
+        let raw = 0;
+        qs.forEach((rawQ) => {
+          const q = getDisplayQuestion(rawQ);
+          allQuestions.push(q);
+          const isCorrect = state.answers[q.id] === q.answer;
+          if (isCorrect) raw++;
+          if (!catStats[q.category]) catStats[q.category] = { correct: 0, total: 0 };
+          catStats[q.category].total++;
+          if (isCorrect) catStats[q.category].correct++;
+        });
+        const maxScaled = secKey === "reading" ? 67 : 68;
+        const scaled = convertSectionScore(raw, qs.length, 31, maxScaled);
+        sectionResults.push({ key: secKey, name: SECTIONS_META[secKey].name, raw, total: qs.length, scaled, maxScaled });
+      });
+
+      // Overall score
+      let totalScaled = 0;
+      if (state.mode === "full") {
+        const sum = sectionResults.reduce((acc, s) => acc + s.scaled, 0);
+        totalScaled = Math.round((sum * 10) / 3);
+      } else {
+        // Extrapolate equivalent 310–677 score from the single practiced section
+        const s = sectionResults[0];
+        totalScaled = Math.round((s.scaled * 3 * 10) / 3);
+      }
+
+      document.getElementById("resTotalScore").textContent = totalScaled;
+      document.getElementById("resCefrBadge").textContent =
+        (state.mode === "full" ? "" : "Estimasi Ekuivalen • ") + getCefrLevel(totalScaled);
+
+      document.getElementById("resSectionCards").innerHTML = sectionResults
+        .map(
+          (s) => `
+          <div class="sec-score-card">
+            <h4>${s.name}</h4>
+            <div class="sec-score-num">${s.scaled} <span style="font-size:0.9rem;font-weight:600;color:var(--text-muted);">/ ${s.maxScaled}</span></div>
+            <div class="sec-score-raw">Benar: ${s.raw} dari ${s.total} soal (${Math.round((s.raw / s.total) * 100)}%)</div>
+          </div>
+        `
+        )
+        .join("");
+
+      const tableBody = document.getElementById("resScoreTableBody");
+      if (tableBody) {
+        tableBody.innerHTML = sectionResults
+          .map(
+            (s) => `
+            <tr>
+              <td><strong>${s.name}</strong></td>
+              <td>${s.raw} / ${s.total}</td>
+              <td>${Math.round((s.raw / s.total) * 100)}%</td>
+              <td><strong>${s.scaled}</strong></td>
+              <td>31–${s.maxScaled}</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      // Category breakdown sorted by lowest accuracy first to highlight weak areas
+      const catEntries = Object.entries(catStats).sort(
+        (a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total
+      );
+      lastReportSummary = {
+        date: new Date().toLocaleString("id-ID"),
+        mode: state.mode,
+        totalScaled,
+        cefr: getCefrLevel(totalScaled),
+        sectionResults,
+        catEntries,
+        allQuestions
+      };
+      document.getElementById("resCategoryBreakdown").innerHTML = catEntries
+        .map(([cat, st]) => {
+          const pct = Math.round((st.correct / st.total) * 100);
+          return `
+            <div class="cat-row">
+              <div class="cat-name">${cat}</div>
+              <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:${pct}%;background:${pct >= 70 ? "var(--success)" : pct >= 50 ? "var(--primary)" : "var(--danger)"};"></div></div>
+              <div class="cat-stat">${st.correct}/${st.total} (${pct}%)</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      renderReviewList(allQuestions);
+    }
+
+    function renderReviewList(allQuestions) {
+      const letters = ["A", "B", "C", "D"];
+      const filtered = allQuestions.filter((q) => {
+        const isCorrect = state.answers[q.id] === q.answer;
+        if (reviewFilter === "correct") return isCorrect;
+        if (reviewFilter === "incorrect") return !isCorrect;
+        return true;
+      });
+
+      const listEl = document.getElementById("reviewList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Tidak ada soal pada filter ini.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((q) => {
+          const userAns = state.answers[q.id];
+          const isCorrect = userAns === q.answer;
+          const userLabel = userAns !== undefined ? `${letters[userAns]}. ${q.options[userAns]}` : "Tidak dijawab";
+          const correctLabel = `${letters[q.answer]}. ${q.options[q.answer]}`;
+          const stem = q.type === "error"
+            ? q.parts.map((p) => (p.plain ? p.text : `<u><strong>${p.text}</strong> [${p.label}]</u>`)).join(" ")
+            : q.question;
+
+          return `
+            <div class="review-item ${isCorrect ? "correct" : "incorrect"}">
+              <div class="review-meta">
+                <span>${q.id} • ${q.category}</span>
+                <span class="${isCorrect ? "badge-ok" : "badge-err"}">${isCorrect ? "Benar" : "Salah"}</span>
+              </div>
+              <div style="font-size:0.94rem;font-weight:500;margin-bottom:8px;">${stem}</div>
+              <div style="font-size:0.86rem;color:var(--text-muted);">
+                Jawaban Anda: <strong style="color:${isCorrect ? "var(--success)" : "var(--danger)"};">${userLabel}</strong><br />
+                Kunci Jawaban: <strong style="color:var(--success);">${correctLabel}</strong>
+              </div>
+              <div class="review-explain"><strong>Pembahasan:</strong> ${q.explanation}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll("[data-start-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => startNewTest(btn.getAttribute("data-start-mode")));
+    });
+
+    document.getElementById("btnResumeSession").addEventListener("click", resumeSavedTest);
+    document.getElementById("btnDiscardSession").addEventListener("click", () => {
+      showModal("Hapus Sesi Tersimpan?", "Progres ujian yang tersimpan akan dihapus permanen.", () => {
+        clearState();
+        checkSavedSession();
+      }, "Hapus");
+    });
+
+    btnHomeTop.addEventListener("click", () => {
+      if (!viewExam.classList.contains("hidden")) {
+        showModal("Kembali ke Beranda?", "Progres Anda sudah tersimpan otomatis dan dapat dilanjutkan kapan saja.", () => {
+          stopSpeech();
+          clearInterval(timerInterval);
+          saveState();
+          showView("dashboard");
+        }, "Ke Beranda");
+      } else {
+        showView("dashboard");
+      }
+    });
+
+    document.getElementById("btnPrevQ").addEventListener("click", () => {
+      if (state.qIndex > 0) {
+        state.qIndex--;
+        saveState();
+        renderExam();
+      }
+    });
+
+    document.getElementById("btnNextQ").addEventListener("click", () => {
+      const qs = getCurrentQuestions();
+      if (state.qIndex < qs.length - 1) {
+        state.qIndex++;
+        saveState();
+        renderExam();
+      }
+    });
+
+    document.getElementById("btnSubmitSection").addEventListener("click", () => {
+      const qs = getCurrentQuestions();
+      const unanswered = qs.filter((item) => state.answers[item.id] === undefined).length;
+      const isLast = state.sectionIndex === state.activeSections.length - 1;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal belum terjawab pada bagian ini. Yakin ingin ${isLast ? "mengumpulkan dan melihat skor" : "lanjut ke bagian berikutnya"}?`
+        : `Semua soal sudah terjawab. Yakin ingin ${isLast ? "mengumpulkan dan melihat skor" : "lanjut ke bagian berikutnya"}?`;
+      showModal(isLast ? "Kumpulkan Ujian?" : "Lanjut ke Section Berikutnya?", msg, advanceSectionOrFinish);
+    });
+
+    document.getElementById("btnMobileNav").addEventListener("click", () => {
+      document.getElementById("navSidebar").classList.toggle("open");
+    });
+
+    const btnToggleMute = document.getElementById("btnToggleMute");
+    if (btnToggleMute) {
+      btnToggleMute.addEventListener("click", () => {
+        state.muted = !state.muted;
+        updateMuteButtonUI();
+        saveState();
+      });
+    }
+
+    const timerToastClose = document.getElementById("timerToastClose");
+    if (timerToastClose) {
+      timerToastClose.addEventListener("click", () => {
+        document.getElementById("timerToast").classList.add("hidden");
+      });
+    }
+
+    // Results actions: Export TXT, Print PDF, Retake Test, Review Filters
+    const btnExportTxt = document.getElementById("btnExportTxt");
+    if (btnExportTxt) {
+      btnExportTxt.addEventListener("click", () => {
+        if (!lastReportSummary) return;
+        const r = lastReportSummary;
+        const letters = ["A", "B", "C", "D"];
+        const lines = [
+          "==============================================",
+          "LAPORAN HASIL SIMULASI TOEFL ITP® LEVEL 1",
+          "==============================================",
+          `Tanggal : ${r.date}`,
+          `Mode    : ${r.mode.toUpperCase()}`,
+          `Skor    : ${r.totalScaled} (${r.cefr})`,
+          "",
+          "RINCIAN PER BAGIAN:",
+          ...r.sectionResults.map(
+            (s) => `- ${s.name}: ${s.scaled} (Benar ${s.raw}/${s.total}, ${Math.round((s.raw / s.total) * 100)}%)`
+          ),
+          "",
+          "AKURASI PER SUBTOPIK:",
+          ...r.catEntries.map(
+            ([cat, st]) => `- ${cat}: ${st.correct}/${st.total} (${Math.round((st.correct / st.total) * 100)}%)`
+          ),
+          "",
+          "DAFTAR JAWABAN SALAH & PEMBAHASAN:"
+        ];
+        r.allQuestions.forEach((q) => {
+          const userAns = state.answers[q.id];
+          if (userAns !== q.answer) {
+            const uLabel = userAns !== undefined ? `${letters[userAns]}. ${q.options[userAns]}` : "Tidak dijawab";
+            const cLabel = `${letters[q.answer]}. ${q.options[q.answer]}`;
+            lines.push(`\n[${q.id} - ${q.category}]`);
+            lines.push(`Jawaban Anda : ${uLabel}`);
+            lines.push(`Kunci Jawaban: ${cLabel}`);
+            lines.push(`Pembahasan   : ${q.explanation}`);
+          }
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `toefl-itp-report-${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    const btnPrintPdf = document.getElementById("btnPrintPdf");
+    if (btnPrintPdf) {
+      btnPrintPdf.addEventListener("click", () => window.print());
+    }
+
+    const btnRetakeTest = document.getElementById("btnRetakeTest");
+    if (btnRetakeTest) {
+      btnRetakeTest.addEventListener("click", () => {
+        showModal("Ulangi Tes?", "Hasil sesi ini akan direset dan Anda dapat memulai tes baru dengan opsi jawaban teracak.", () => {
+          clearState();
+          showView("dashboard");
+        }, "Ya, Reset");
+      });
+    }
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        reviewFilter = pill.getAttribute("data-filter") || "all";
+        if (lastReportSummary && lastReportSummary.allQuestions) {
+          renderReviewList(lastReportSummary.allQuestions);
+        }
+      });
+    });
+
+    // Keyboard shortcuts: A/B/C/D and Left/Right Arrow
+    document.addEventListener("keydown", (e) => {
+      if (viewExam.classList.contains("hidden")) return;
+      if (!document.getElementById("customModal").classList.contains("hidden")) return;
+
+      const key = e.key.toUpperCase();
+      const qs = getCurrentQuestions();
+      const q = qs[state.qIndex];
+
+      if (["A", "B", "C", "D"].includes(key)) {
+        selectAnswer(q.id, ["A", "B", "C", "D"].indexOf(key));
+      } else if (e.key === "ArrowRight" && state.qIndex < qs.length - 1) {
+        state.qIndex++;
+        saveState();
+        renderExam();
+      } else if (e.key === "ArrowLeft" && state.qIndex > 0) {
+        state.qIndex--;
+        saveState();
+        renderExam();
+      }
+    });
+
+    // Initial check on load
+    checkSavedSession();
+  </script>
+</body>
+</html>
